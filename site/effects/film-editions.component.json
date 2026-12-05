@@ -14,7 +14,7 @@
     "entry": "film-editions.html",
     "renderer": "three.js",
     "interactive": "https://opc8838-hub.github.io/movie/albums/collection.html?tour=1",
-    "fallback": "film-editions/film.mp4"
+    "fallback": "film-editions/film-quick.mp4"
   },
   "capabilities": {
     "editableText": false,
