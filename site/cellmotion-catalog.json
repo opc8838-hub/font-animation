@@ -13,6 +13,10 @@
   ],
   "recent": [
     {
+      "id": "film-editions",
+      "date": "2026-12-05"
+    },
+    {
       "id": "hand-catch",
       "date": "2026-11-20"
     },
@@ -170,6 +174,19 @@
     }
   ],
   "effects": [
+    {
+      "id": "film-editions",
+      "name": "专辑展示",
+      "english": "Film Editions",
+      "description": "40 套工作室唱片 · 波浪陈列 · 三维开盒",
+      "category": "graphic",
+      "href": "film-editions.html?from=gallery",
+      "poster": "film-editions/previews/poster.jpg",
+      "video": "film-editions/previews/card.mp4",
+      "showcase": true,
+      "descriptor": "effects/film-editions.component.json",
+      "status": "ready"
+    },
     {
       "id": "hand-catch",
       "name": "接住",

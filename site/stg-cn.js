@@ -10,6 +10,7 @@
     return;
   }
   const effects = [
+    ["film-editions", "专辑展示", "Film Editions"],
     ["hand-catch", "接住", "Hand Catch"],
     ["prism-road", "流光赛道", "Prism Road"],
     ["paper-type", "纸上字样", "Paper Type"],

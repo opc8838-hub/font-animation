@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Back 2 Work Studio 的 40 套影像唱片。Three.js 交互展示与 60 fps 成片。">
+  <meta name="theme-color" content="#EEEDF0">
+  <title>专辑展示 / Film Editions · CellMotion</title>
+  <link rel="icon" href="assets/cellmotion/logo-web.webp?v=20261028-ready1">
+  <link rel="stylesheet" href="cellmotion.css?v=20260907-2">
+  <link rel="stylesheet" href="cellmotion-hero.css?v=20260909-1">
+  <link rel="stylesheet" href="cellmotion-type.css?v=20260907-5">
+  <link rel="stylesheet" href="cellmotion-layout.css?v=20260925-actions3">
+  <link rel="stylesheet" href="site-preferences.css?v=20260926-18">
+  <link rel="stylesheet" href="film-editions/showcase.css">
+  <script defer src="site-preferences.js?v=20260926-24"></script>
+</head>
+<body class="hand-catch">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header class="header wrap">
+    <a class="brand original-brand" href="./" aria-label="CellMotion"><img class="logo-source" src="assets/cellmotion/logo-web.webp?v=20261028-ready1" alt="CellMotion"></a>
+    <nav aria-label="CellMotion"><a href="cellmotion-components.html">组件库</a><a href="./">返回首页</a></nav>
+    <div class="header-actions"></div>
+  </header>
+
+  <main id="main" class="wrap" data-no-translate>
+    <section class="catch-hero" aria-labelledby="album-title">
+      <div class="catch-intro">
+        <h1 id="album-title">专辑展示 <span lang="en">Film Editions</span></h1>
+        <p>将 Back 2 Work Studio 的 40 部作品做成唱片。盒身逐个入场，整排向前，沿波浪换位，最后打开《流光公路》的唱片盒。</p>
+        <p class="catch-translation" lang="en">Forty Back 2 Work Studio films, presented as jewel-case editions. The cases enter in sequence, move in formation, and settle before the Prism Road case opens.</p>
+        <p class="catch-meta">19.13 s · 1200 × 812 · 60 fps · B2W Studio</p>
+        <div class="catch-links">
+          <a class="button dark small" href="https://opc8838-hub.github.io/movie/albums/collection.html?tour=1">打开三维展示 ↗</a>
+          <a class="button outline small" href="https://opc8838-hub.github.io/movie/albums/">浏览 40 套专辑 ↗</a>
+          <a class="button outline small" href="film-editions/for-ai.html">For AI</a>
+          <a class="button outline small" href="film-editions/film-editions-source.zip" download>下载源码</a>
+        </div>
+      </div>
+      <video class="catch-film" width="1200" height="812" controls playsinline preload="metadata"
+        poster="film-editions/previews/poster.jpg" src="film-editions/film.mp4" aria-label="专辑展示成片"></video>
+    </section>
+    <footer class="catch-credits">
+      <p>B2W Studio 设计封面、盘标与盒脊，使用 Three.js 渲染。三维陈列的编排参考 <a href="https://x.com/yixiang6688/status/2127591909258584370">CD Collection 演示 ↗</a>。</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "effect": {
+    "id": "film-editions",
+    "name": {
+      "zh": "专辑展示",
+      "en": "Film Editions"
+    },
+    "version": "1.0.0",
+    "category": "graphic"
+  },
+  "adoptionLevel": "Described",
+  "runtime": {
+    "kind": "standalone-page",
+    "entry": "film-editions.html",
+    "renderer": "three.js",
+    "interactive": "https://opc8838-hub.github.io/movie/albums/collection.html?tour=1",
+    "fallback": "film-editions/film.mp4"
+  },
+  "capabilities": {
+    "editableText": false,
+    "timeline": false,
+    "exports": [],
+    "preview": true,
+    "responsiveCanvas": true
+  },
+  "behavior": {
+    "summary": {
+      "zh": "逐盒入场、共同前推、波浪换位、开盒与盘背反光。",
+      "en": "Staggered entrances, a coordinated push, wave traversal, case opening and disc reflection."
+    },
+    "phases": [
+      {
+        "id": "skew",
+        "name": {
+          "zh": "斜排入场",
+          "en": "Diagonal entrance"
+        },
+        "start": 0,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "wave",
+        "name": {
+          "zh": "波浪展开",
+          "en": "Wave entrance"
+        },
+        "start": 1.533333,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "shelf",
+        "name": {
+          "zh": "盒脊排齐与前推",
+          "en": "Shelf and forward push"
+        },
+        "start": 3.1,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "arc",
+        "name": {
+          "zh": "弧形陈列",
+          "en": "Arc layout"
+        },
+        "start": 4.4,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "wave-scroll",
+        "name": {
+          "zh": "整排波浪滚动",
+          "en": "Wave traversal"
+        },
+        "start": 5.933333,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "black",
+        "name": {
+          "zh": "黑场",
+          "en": "Black cut"
+        },
+        "start": 10.8,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "detail",
+        "name": {
+          "zh": "开盒与盘背反光",
+          "en": "Case opening and reflection"
+        },
+        "start": 11.433333,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      }
+    ]
+  },
+  "inputs": {
+    "description": {
+      "zh": "40 组图像材质，每组包含封面、盘标、盒脊和内页。",
+      "en": "Forty texture sets for jackets, disc labels, spines and inserts."
+    }
+  },
+  "parameters": [],
+  "source": "film-editions/film-editions-source.zip",
+  "credit": {
+    "zh": "B2W Studio 设计与实现。",
+    "en": "Designed and implemented by B2W Studio.",
+    "url": "https://x.com/yixiang6688/status/2127591909258584370"
+  }
+}

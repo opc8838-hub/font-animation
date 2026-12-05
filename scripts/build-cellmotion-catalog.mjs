@@ -43,6 +43,9 @@ const videos = {
 const media = new Set(['patentcount','botvoice','patentwall','animalwave','video-compare','curvedgallery','mediacascade','beforeafter','shutterafter','phoneframe','laptopframe','orbitgallery','moodboard']);
 // Newest releases first, shown on the homepage as 最近上新. Dates are the public release of each editor.
 const recent = [
+  ["film-editions","2026-12-05"],
+  ["hand-catch","2026-11-20"],
+  ["prism-road","2026-11-19"],
   ["paper-type","2026-11-08"],
   ["oddball","2026-11-07"],
   ["bubble-frame","2026-11-04"],
@@ -83,6 +86,29 @@ previewRevisions.glasswalkers = '20261103-knee5';
 previewRevisions['paper-type'] = '20261105-1';
 const videoRevisions = { switchdrop:'20261012-round-hold1' };
 async function exists(path) { try { await access(new URL(path, site)); return true; } catch { return false; } }
+const showcases = {
+  "film-editions": {
+    "href": "film-editions.html?from=gallery",
+    "poster": "film-editions/previews/poster.jpg",
+    "video": "film-editions/previews/card.mp4",
+    "showcase": true,
+    "descriptor": "effects/film-editions.component.json"
+  },
+  "hand-catch": {
+    "href": "hand-catch.html?from=gallery",
+    "poster": "hand-catch/previews/hand-catch-poster.png",
+    "video": "hand-catch/previews/hand-catch-card.mp4",
+    "showcase": "video",
+    "descriptor": "effects/hand-catch.component.json"
+  },
+  "prism-road": {
+    "href": "prism-road.html?from=gallery",
+    "poster": "prism-road/previews/prism-road-poster.jpg",
+    "video": "prism-road/previews/prism-road-card.mp4",
+    "showcase": true,
+    "descriptor": "effects/prism-road.component.json"
+  }
+};
 const effects = [];
 for (const [id,name,english,group,description] of rows) {
   const href = `${id === 'flash' ? 'flash-scenes' : id}.html`;
@@ -104,6 +130,7 @@ for (const [id,name,english,group,description] of rows) {
     ...(id === 'live-portal'?{webComponent:{preview:'live-portal/index.html?scheme=a',descriptor:'effects/live-portal.component.json'}}:{}),
     ...(['thermal-profile','typepour','video-compare','glass-icon-reveal','metallic-text','letter-slices','glasswalkers'].includes(id)?{webComponent:{preview:`typecascade-component-demo.html?effect=${id}`,descriptor:`effects/${id}.component.json`}}:{}),
     ...(['card-login','carddeck'].includes(id)?{webComponent:{preview:`cardmotion-component-demo.html?effect=${id}`,descriptor:`effects/${id}.component.json`}}:{}),
+    ...showcases[id],
     status:pendingRelease.has(id)?'pending':'ready'
   });
 }
