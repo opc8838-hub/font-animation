@@ -31,7 +31,7 @@ h2 span{display:block;font-size:12px;letter-spacing:1px;margin-top:9px}
 .face-meta p{font-size:12px;line-height:1.9;color:#6d6a5f;margin:0 0 32px}
 .face-meta a{font-size:12px}
 .face-sheet{padding:20px 34px 24px;background:var(--paper);min-width:0}
-.face-sheet{--face:"STG Papyrus";background-image:var(--paper-texture,url("assets/backgrounds/paper-series/Paper-3.png"));background-size:1000px;background-position:center}
+.face-sheet{--face:"STG Papyrus";background-image:var(--paper-texture,url("assets/backgrounds/paper-series/Paper-3.webp"));background-size:1000px;background-position:center}
 .paper-controls{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px;margin:0 0 28px;font-size:12px}
 .paper-controls select{font:inherit;background:transparent;color:inherit;border:1px solid var(--rule);padding:8px;margin-left:10px}
 .hero-sample,.alphabet,.all-glyphs{font-family:var(--face),"STG Noto Sans SC",sans-serif;font-weight:400;font-kerning:normal;overflow-wrap:anywhere}

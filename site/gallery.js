@@ -175,78 +175,82 @@ function render() {
     const imageName = slug === "fluedit" ? "fluedit/preview.png" : slug === "oddball" ? "final_oddball.png?v=20261020-ink2" : slug === "crashclock" ? "final_crashclock.png" : ["letterpulse", "iconburst", "focuswheel", "gradienttype", "glyphrelay", "glyphmorph", "wordgather", "focusportal", "rapidsequence", "citystack", "colorcanvas", "liquidtype", "scrapbin", "terminalbrand", "slotstories", "mediacascade", "colorrecompose", "phrasebuild", "switchdrop", "searchtyping", "beforeafter", "shutterafter", "assemble", "verbcue", "tighten", "titlecard", "lockup", "promptcue", "pullback", "textswell", "impactbuild", "wordflip", "textbuild", "textswap", "textreveal", "phoneframe", "laptopframe", "orbitgallery", "followerrush", "logoassemble", "moodboard"].includes(slug) ? `final_${slug}.svg` : `final_${slug}.png`;
     const target = slug === "paper-type" ? "paper-type.html?from=gallery&v=20261108-release1" : slug === "oddball" ? "oddball.html?from=gallery&v=20261107-entry1" : slug === "glasswalkers" ? "glasswalkers.html?from=gallery&tracking=feet&v=20261103-release-ai1" : slug === "letter-slices" ? "letter-slices.html?from=gallery&v=20261103-layout-ai1" : slug === "live-portal" ? "live-portal.html?from=gallery&v=20261030" : slug === "metallic-text" ? "metallic-text.html?from=gallery&v=20261116-water1" : slug === "bubble-frame" ? "bubble-frame.html?from=gallery&v=20261104-bubble-release1" : slug === "fluedit" ? "fluedit/?from=gallery&v=20261023-motion1" : ["ascii-sharks"].includes(slug) ? `${slug}.html?from=gallery&v=20261021-ocean-ink1` : ["botvoice","blockflow","patentwall","patentcount","animalwave"].includes(slug) ? `${slug}.html?from=gallery&v=${slug==='patentcount'?'20261019-white3':(slug==='blockflow'?'20261127-upright1':slug==='patentwall'?'20261019-review2':'20261019-archive4')}` : ["card-login","carddeck"].includes(slug) ? `${slug}.html?from=gallery&v=20261010-cards1` : slug === "switchdrop" ? "switchdrop.html?from=gallery&v=20261012-round-hold1" : slug === "spotlight" ? "spotlight.html?from=gallery&v=20261010-1" : slug === "curvedgallery" ? "curvedgallery.html?from=gallery&v=20261010-ai1" : slug === "citystack" ? "citystack.html?from=gallery&v=20261006-1" : slug === "prosvg" ? "prosvg.html?from=gallery&v=20261005-1" : slug === "flash" ? "flash-scenes.html" : slug === "iconburst" ? "iconburst.html?from=gallery&v=20260925-default1" : slug === "glyphmorph" ? "glyphmorph.html?from=gallery&v=20260904-4" : ["sproutshift", "mistlift", "typecascade", "dotresolve", "glyphreveal"].includes(slug) ? `${slug}.html?from=gallery&v=20260909-1` : slug === "continuation" ? "continuation.html?from=gallery&v=20260904-center1" : slug === "split-flip" ? "split-flip.html?from=gallery&v=20260907-1" : slug === "currentwall" ? "currentwall.html?from=gallery&v=20260830-28" : slug === "verticalwall" ? "verticalwall.html?from=gallery&v=20260901-57" : slug === "beforeafter" ? "beforeafter.html?from=gallery&v=20260825-latest1" : slug === "shutterafter" ? "shutterafter.html?from=gallery&v=20260827-1" : slug === "pathwriter" ? "pathwriter.html?from=gallery&v=20260827-default2" : slug === "ribbonink" ? "ribbonink.html?from=gallery&v=20260909-1" : slug === "impactbuild" ? "impactbuild.html?from=gallery&v=20260901-final2" : slug === "scrapbin" ? "scrapbin.html?from=gallery&v=20260826-delete11" : slug === "liquidtype" ? "liquidtype.html?from=gallery&v=20260824-scatter3" : `${slug}.html`;
     const detail = slug === "flash" ? "13 个独立子风格" : categoryName;
-    const preview = slug === "film-editions"
-      ? `<video class="effect-loop" src="film-editions/previews/card.mp4" poster="film-editions/previews/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="专辑展示动效预览"></video>`
+    const preview = ["oddball", "dither-ascii", "video-compare", "creatorstudio", "focuswheel", "gradienttype", "glyphrelay", "wordgather", "focusportal", "rapidsequence", "colorcanvas", "terminalbrand", "phrasebuild", "searchtyping", "textswell", "construct", "crash", "snap"].includes(slug)
+      ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261208-perf1" poster="${imageName}" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动效预览"></video>`
+      : slug === "letterpulse"
+      ? `<video class="effect-loop" src="assets/previews/letterpulse-1920x1080.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh} preview"></video>`
+      : slug === "film-editions"
+      ? `<video class="effect-loop" src="film-editions/previews/card.mp4?v=20261208-perf1" poster="film-editions/previews/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="专辑展示动效预览"></video>`
       : slug === "hand-catch"
-      ? `<video class="effect-loop" src="hand-catch/previews/hand-catch-card.mp4" poster="hand-catch/previews/hand-catch-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="接住动效预览"></video>`
+      ? `<video class="effect-loop" src="hand-catch/previews/hand-catch-card.mp4?v=20261208-perf1" poster="hand-catch/previews/hand-catch-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="接住动效预览"></video>`
       : slug === "prism-road"
-      ? `<video class="effect-loop" src="prism-road/previews/prism-road-card.mp4" poster="prism-road/previews/prism-road-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="流光赛道动效预览"></video>`
+      ? `<video class="effect-loop" src="prism-road/previews/prism-road-card.mp4?v=20261208-perf1" poster="prism-road/previews/prism-road-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="流光赛道动效预览"></video>`
       : slug === "paper-type"
-      ? `<video class="effect-loop" src="assets/previews/paper-type-card.mp4?v=20261105-1" poster="final_paper-type.png?v=20261105-1" autoplay muted loop playsinline preload="metadata" aria-label="纸上字样动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/paper-type-card.mp4?v=20261208-perf1" poster="final_paper-type.png?v=20261105-1" autoplay muted loop playsinline preload="metadata" aria-label="纸上字样动效预览"></video>`
       : slug === "glasswalkers"
-      ? `<video class="effect-loop" src="assets/previews/glasswalkers-card.mp4?v=20261103-knee5" poster="final_glasswalkers.png?v=20261103-knee5" autoplay muted loop playsinline preload="metadata" aria-label="玻璃漫步动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/glasswalkers-card.mp4?v=20261208-perf1" poster="final_glasswalkers.png?v=20261103-knee5" autoplay muted loop playsinline preload="metadata" aria-label="玻璃漫步动效预览"></video>`
       : slug === "live-portal"
-      ? `<video class="effect-loop" src="live-portal/previews/live-portal-card.mp4?v=20261030" poster="live-portal/previews/live-portal-poster.png?v=20261030" autoplay muted loop playsinline preload="metadata" aria-label="立体世界卡片动效预览"></video>`
+      ? `<video class="effect-loop" src="live-portal/previews/live-portal-card.mp4?v=20261208-perf1" poster="live-portal/previews/live-portal-poster.png?v=20261030" autoplay muted loop playsinline preload="metadata" aria-label="立体世界卡片动效预览"></video>`
       : slug === "letter-slices"
-      ? `<video class="effect-loop" src="assets/previews/letter-slices-card.mp4?v=20261102-refraction1" poster="final_letter-slices.png?v=20261102-refraction1" autoplay muted loop playsinline preload="metadata" aria-label="字形切片动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/letter-slices-card.mp4?v=20261208-perf1" poster="final_letter-slices.png?v=20261102-refraction1" autoplay muted loop playsinline preload="metadata" aria-label="字形切片动效预览"></video>`
       : slug === "metallic-text"
-      ? `<video class="effect-loop" src="assets/previews/metallic-text-card.mp4?v=20261104-laser1" poster="final_metallic-text.png?v=20261028-metal2" autoplay muted loop playsinline preload="metadata" aria-label="金属流光动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/metallic-text-card.mp4?v=20261208-perf1" poster="final_metallic-text.png?v=20261028-metal2" autoplay muted loop playsinline preload="metadata" aria-label="金属流光动效预览"></video>`
       : slug === "bubble-frame"
-      ? `<video class="effect-loop" src="assets/previews/bubble-frame-card.mp4?v=20261104-bubble-release1" poster="final_bubble-frame.png?v=20261104-bubble-release1" autoplay muted loop playsinline preload="metadata" aria-label="流体泡泡动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/bubble-frame-card.mp4?v=20261208-perf1" poster="final_bubble-frame.png?v=20261104-bubble-release1" autoplay muted loop playsinline preload="metadata" aria-label="流体泡泡动效预览"></video>`
       : slug === "fluedit"
-      ? `<video class="effect-loop" src="assets/previews/fluedit-card.mp4?v=20261023-motion1" poster="fluedit/preview.png" autoplay muted loop playsinline preload="metadata" aria-label="流彩动态预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/fluedit-card.mp4?v=20261208-perf1" poster="fluedit/preview.png" autoplay muted loop playsinline preload="metadata" aria-label="流彩动态预览"></video>`
       : slug === "glass-icon-reveal"
-      ? `<video class="effect-loop" src="assets/previews/glass-icon-reveal-card.mp4?v=20261023-glass2" poster="final_glass-icon-reveal.png?v=20261023-glass2" autoplay muted loop playsinline preload="metadata" aria-label="玻璃显标动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/glass-icon-reveal-card.mp4?v=20261208-perf1" poster="final_glass-icon-reveal.png?v=20261023-glass2" autoplay muted loop playsinline preload="metadata" aria-label="玻璃显标动效预览"></video>`
       : ["ascii-sharks"].includes(slug)
-      ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261021-ocean-ink1" poster="final_${slug}.png?v=20261021-ocean-ink1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261208-perf1" poster="final_${slug}.png?v=20261021-ocean-ink1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动效预览"></video>`
       : ["botvoice","blockflow","patentwall","patentcount","animalwave"].includes(slug)
-      ? `<video class="effect-loop ${['botvoice','blockflow'].includes(slug)?'effect-loop-portrait':''}" src="assets/previews/${slug}-card.mp4?v=${slug==='patentcount'?'20261019-white3':(slug==='blockflow'?'20261127-upright1':slug==='patentwall'?'20261019-review2':'20261019-archive4')}" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop ${['botvoice','blockflow'].includes(slug)?'effect-loop-portrait':''}" src="assets/previews/${slug}-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "thermal-profile"
-      ? `<video class="effect-loop" src="assets/previews/thermal-profile-card.mp4?v=20261014-1" poster="final_thermal-profile.png" autoplay muted loop playsinline preload="metadata" aria-label="热感动效预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/thermal-profile-card.mp4?v=20261208-perf1" poster="final_thermal-profile.png" autoplay muted loop playsinline preload="metadata" aria-label="热感动效预览"></video>`
       : slug === "typepour"
-      ? `<video class="effect-loop" src="assets/previews/typepour-card.mp4?v=20261020-wide1" poster="final_typepour.png?v=20261020-wide1" autoplay muted loop playsinline preload="metadata" aria-label="Type Pour"></video>`
+      ? `<video class="effect-loop" src="assets/previews/typepour-card.mp4?v=20261208-perf1" poster="final_typepour.png?v=20261020-wide1" autoplay muted loop playsinline preload="metadata" aria-label="Type Pour"></video>`
       : ["card-login","carddeck","typegarden"].includes(slug)
-      ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261020-white-covers1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "switchdrop"
-      ? `<video class="effect-loop" src="assets/previews/switchdrop-card.mp4?v=20261012-round-hold1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/switchdrop-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "spotlight"
-      ? `<video class="effect-loop" src="assets/previews/spotlight-card.mp4?v=20261010-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/spotlight-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "curvedgallery"
-      ? `<video class="effect-loop" src="assets/previews/curvedgallery-card.mp4?v=20261009-4" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/curvedgallery-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "citystack"
-      ? `<video class="effect-loop" src="assets/previews/citystack-card.mp4?v=20261006-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/citystack-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "zerogflip"
-      ? `<video class="effect-loop" src="assets/previews/zerogflip-card.mp4?v=20261006-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/zerogflip-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "prosvg"
-      ? `<video class="effect-loop" src="assets/previews/prosvg-card.mp4?v=20261005-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/prosvg-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "split-flip"
-      ? `<video class="effect-loop" src="assets/previews/split-flip-card.mp4?v=20260907-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/split-flip-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "continuation"
-      ? `<video class="effect-loop" src="assets/previews/continuation-card-centered.mp4?v=20260904-center1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/continuation-card-centered.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "iconburst"
-      ? `<video class="effect-loop" src="assets/previews/iconburst-card.mp4?v=20260824-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+      ? `<video class="effect-loop" src="assets/previews/iconburst-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "glyphmorph"
-        ? `<video class="effect-loop" src="assets/previews/glyphmorph-card.mp4?v=20260902-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/glyphmorph-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : ["sproutshift", "mistlift", "typecascade", "dotresolve", "glyphreveal"].includes(slug)
-        ? `<video class="effect-loop" src="assets/previews/${slug}-wide-card.mp4?v=20260909-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/${slug}-wide-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "currentwall"
-        ? `<video class="effect-loop" src="assets/previews/water-flow-card.mp4?v=20260830-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/water-flow-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "verticalwall"
-        ? `<video class="effect-loop" src="assets/previews/vertical-rise-card.mp4?v=20260901-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/vertical-rise-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "beforeafter"
-        ? `<video class="effect-loop effect-loop-portrait" src="assets/previews/beforeafter-card.mp4?v=20260825-latest1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop effect-loop-portrait" src="assets/previews/beforeafter-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "shutterafter"
-        ? `<video class="effect-loop effect-loop-portrait" src="assets/previews/shutterafter-card.mp4?v=20260827-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop effect-loop-portrait" src="assets/previews/shutterafter-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "pathwriter"
-        ? `<video class="effect-loop" src="assets/previews/pathwriter-card.mp4?v=20260827-default2" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/pathwriter-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "ribbonink"
-        ? `<video class="effect-loop" src="assets/previews/ribbon-ink-card.mp4?v=20260909-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/ribbon-ink-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "scrapbin"
-        ? `<video class="effect-loop" src="assets/previews/delete-card.mp4?v=20260826-3" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/delete-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "colorrecompose"
-        ? `<video class="effect-loop" src="assets/previews/color-recompose-card.mp4?v=20260827-1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/color-recompose-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : slug === "impactbuild"
-        ? `<video class="effect-loop" src="assets/previews/impactbuild-card.mp4?v=20260901-2" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
+        ? `<video class="effect-loop" src="assets/previews/impactbuild-card.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动态效果预览"></video>`
       : livePreviews.has(slug)
         ? `<iframe class="effect-live" title="${zh}实时预览" data-src="${slug}.html?preview=1&amp;v=${slug === "currentwall" ? "20260824-ui10" : "20260824-37"}" loading="lazy" tabindex="-1"></iframe>`
         : `<img src="${imageName}" alt="${zh}动态字体效果预览" ${index > 8 ? 'loading="lazy"' : ""}>`;

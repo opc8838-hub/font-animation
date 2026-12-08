@@ -5,7 +5,7 @@
   const initialTitle = document.title;
   const store = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
   const read = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
-  const preferredLanguage = read('cellmotion-site-language') || (navigator.language?.toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  const preferredLanguage = read('cellmotion-site-language') || 'zh';
   let language = preferredLanguage === 'en' ? 'en' : 'zh';
   const isEditor = body.classList.contains('tc-workspace') || body.dataset.editorStandard === 'true';
   const preferredTheme = isEditor
@@ -70,6 +70,7 @@
     }
   }
 
+  let observer=null, dictionaryPromise=null, translatedOnce=false;
   function setLanguage(next, persist = true) {
     language = next === 'en' ? 'en' : 'zh';
     root.lang = language === 'en' ? 'en' : 'zh-CN';
@@ -84,6 +85,8 @@
     languageButton.title = language === 'en' ? '切换为中文' : 'Switch to English';
     const legacyLanguageButton = document.getElementById('tcLanguageToggle');
     if (legacyLanguageButton && body.dataset.editorLanguage !== language) legacyLanguageButton.click();
+    if(language==='zh')observer?.disconnect();
+    if(language==='en'||translatedOnce){
     if (!body.classList.contains('tc-workspace')) {
       translateTree(document.head);
       translateTree(body);
@@ -93,6 +96,8 @@
       window.setTimeout(translateVisibleEditorText, 180);
       window.setTimeout(translateVisibleEditorText, 650);
     }
+    }
+    if(language==='en'){translatedOnce=true;loadDictionary().then(()=>{if(language!=='en')return;document.title=dictionary.get(initialTitle)||initialTitle;if(body.classList.contains('tc-workspace'))translateEditorTextTree(body);else{translateTree(document.head);translateTree(body);observeEnglish();}});}
     if (persist) store('cellmotion-site-language', language);
     document.dispatchEvent(new CustomEvent('cellmotion:languagechange', { detail: { language } }));
   }
@@ -193,7 +198,7 @@
     if (!record) { record = {}; originals.set(node, record); }
     const previous = record[key];
     const source = previous && previous.last === current ? previous.source : current;
-    const result = translateValue(source, node, key);
+    const result = language==='zh' ? source : translateValue(source, node, key);
     record[key] = { source, last: result };
     if (result !== current) {
       translating = true;
@@ -261,7 +266,8 @@
   }
   languageButton.addEventListener('click', () => switchLanguage(languageTarget === 'en' ? 'zh' : 'en'));
   setTheme(theme, false);
-  fetch(new URL('site-locale-dictionary.json?v=20261006-recent1', document.currentScript?.src || location.href), { cache: 'reload' })
+  const dictionaryURL=new URL('site-locale-dictionary.json?v=20261208-perf1', document.currentScript?.src || location.href);
+  function loadDictionary(){return dictionaryPromise ||= fetch(dictionaryURL)
     .then((response) => response.ok ? response.json() : {})
     .then((entries) => {
       for (const [source, translated] of Object.entries(entries)) dictionary.set(source, translated);
@@ -279,8 +285,9 @@
           branch.$ = translated;
         }
       }
-      setLanguage(language, false);
-      const observer = new MutationObserver((records) => {
+    }).catch(()=>{dictionaryPromise=null;});}
+  function observeEnglish(){
+      observer ||= new MutationObserver((records) => {
         if (body.classList.contains('tc-workspace')) return;
         if (translating) return;
         for (const record of records) {
@@ -292,6 +299,6 @@
       if (!body.classList.contains('tc-workspace')) {
         observer.observe(body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder', 'alt'] });
       }
-    })
-    .catch(() => setLanguage(language, false));
+  }
+  setLanguage(language,false);
 })();

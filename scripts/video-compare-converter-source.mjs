@@ -7,14 +7,17 @@ const digest=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('
 async function asset(file,hash,size,onProgress,cancelled) {
   const own=new URL('./js/vendor/ffmpeg/core/'+file,import.meta.url).href;
   const packageFile=file;
-  const endpoints=[own,'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'+packageFile,'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/'+packageFile];
+  const configured=globalThis.CellMotionFFmpegBaseURL;
+  const local=file.endsWith('.wasm')?own+'.gz':own;
+  const endpoints=[local,...(configured?[new URL(packageFile,configured.replace(/\/?$/,'/')).href]:[]),'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/'+packageFile,'https://unpkg.com/@ffmpeg/core@0.12.10/dist/esm/'+packageFile];
   for(const url of endpoints){
     if(cancelled())throw new Error('Cancelled');
     const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),35000);
     const watch=setInterval(()=>{if(cancelled())abort.abort();},150);
     try{
       const response=await fetch(url,{signal:abort.signal});if(!response.ok)throw new Error('HTTP '+response.status);
-      const reader=response.body.getReader(),chunks=[];let length=0;
+      const stream=url.endsWith('.wasm.gz')?response.body.pipeThrough(new DecompressionStream('gzip')):response.body;
+      const reader=stream.getReader(),chunks=[];let length=0;
       for(;;){const {value,done}=await reader.read();if(done)break;chunks.push(value);length+=value.length;onProgress(Math.min(99,Math.floor(length/size*100)));}
       const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
       if(await digest(bytes)!==hash)throw new Error('Integrity mismatch');

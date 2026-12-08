@@ -1,6 +1,6 @@
 // Scoped static checks for the new website shell, not an effect/export audit.
 import assert from 'node:assert/strict';
-import {readFile,stat} from 'node:fs/promises';
+import {readFile,stat,readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const site=new URL('../site/',import.meta.url);
 const pages=['index.html','cellmotion-components.html','cellmotion-editors.html'];
@@ -17,7 +17,7 @@ for(const page of pages){
   }
   assert(html.includes('site-preferences.js'),`${page}: missing global language/theme controls`);
   assert(html.includes('cellmotion.js'),`${page}: missing shared website script`);
-  assert(html.includes(page==='index.html'?'assets/cellmotion/logo-web.webp':'assets/cellmotion/logo-original-transparent.png'),`${page}: transparent logo required`);
+  assert(/assets\/cellmotion\/logo-(?:web\.webp|original-transparent\.png)/.test(html),`${page}: transparent logo required`);
 }
 const home=await readFile(new URL(pages[0],site),'utf8');
 assert(home.includes('data-home-preview="true"'),'Homepage must remain a small preview, not full catalog');
@@ -52,3 +52,12 @@ for(const effect of catalog.effects){
   }
 }
 console.log(`PASS: ${pages.length} pages, ${catalog.effects.length} catalog entries, ${checked} file references. Browser and export behavior are separate checks.`);
+
+const ready=catalog.effects.filter(e=>e.status==='ready');assert(ready.length>0);
+const sizes=[];for(const effect of ready){assert(effect.video,`${effect.id}: video required`);const bytes=(await stat(new URL(effect.video.split('?')[0],site))).size;assert(bytes<=550000,`${effect.id}: video too large (${bytes})`);sizes.push([effect.id,bytes]);}
+const total=sizes.reduce((n,[,bytes])=>n+bytes,0);assert(total<=15000000,`Total preview bytes: ${total}`);console.log(`PASS: ${ready.length}/${ready.length} ready videos, ${total} bytes`);console.table(sizes.sort((a,b)=>b[1]-a[1]).slice(0,10));
+const media=JSON.parse(await readFile(new URL('assets/cellmotion/home-media.json',site),'utf8'));let thumbnails=0;
+for(const effect of catalog.effects){assert(effect.poster,`${effect.id}: no poster`);const bare=effect.poster.split('?')[0];if(bare.endsWith('.svg'))continue;const thumb=media.posters[bare];assert(thumb&&thumb.endsWith('.webp'),`${effect.id}: missing WebP`);assert.equal(media.posters[effect.poster],thumb);assert((await stat(new URL(thumb,site))).size<=80000,`${effect.id}: thumbnail too large`);thumbnails++;}
+assert(!/cache\s*:\s*['"]reload['"]/.test(await readFile(new URL('site-preferences.js',site),'utf8')));
+for(const name of ['_headers','sw.js'])assert((await stat(new URL(name,site))).isFile());
+async function checkSize(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const url=new URL(encodeURIComponent(entry.name)+(entry.isDirectory()?'/':''),dir);if(entry.isDirectory())await checkSize(url);else assert((await stat(url)).size<=25*1024**2,`Pages size limit: ${url.href}`);}}await checkSize(site);console.log(`PASS: ${thumbnails} WebP + ${catalog.effects.length-thumbnails} SVG covers, dictionary, cache files, Pages size limit.`);

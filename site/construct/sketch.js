@@ -47,16 +47,16 @@ function preload(){
   tFont[2] = loadFont('assets/NotoSansSC-Regular.ttf');
 
   for(var i = 0; i<11; i++){
-    pImg[i] = loadImage("construct/resources/gifs/" + i + ".gif");
+    pImg[i] = loadImage(({0:"crash_resources/images/1.gif",1:"images/6flowers.gif",2:"images/1cruise.gif",4:"images/4moon.gif",7:"images/13waves.gif"})[i] || "construct/resources/gifs/" + i + ".gif");
   }
-  // pImg[0] = loadImage("construct/resources/gifs/0.gif");
-  // pImg[1] = loadImage("construct/resources/gifs/1.gif");
-  // pImg[2] = loadImage("construct/resources/gifs/2.gif");
+  // pImg[0] = loadImage("crash_resources/images/1.gif");
+  // pImg[1] = loadImage("images/6flowers.gif");
+  // pImg[2] = loadImage("images/1cruise.gif");
   // pImg[3] = loadImage("construct/resources/gifs/3.gif");
-  // pImg[4] = loadImage("construct/resources/gifs/4.gif");
+  // pImg[4] = loadImage("images/4moon.gif");
   // pImg[5] = loadImage("construct/resources/gifs/5.gif");
   // pImg[6] = loadImage("construct/resources/gifs/6.gif");
-  // pImg[7] = loadImage("construct/resources/gifs/7.gif");
+  // pImg[7] = loadImage("images/13waves.gif");
   // pImg[8] = loadImage("construct/resources/gifs/8.gif");
   // pImg[9] = loadImage("construct/resources/gifs/9.gif");
   // pImg[10] = loadImage("construct/resources/gifs/10.gif");

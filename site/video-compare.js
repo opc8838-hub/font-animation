@@ -85,7 +85,7 @@
   function loadAudio(){return audioModule ||= import('./video-compare-audio.js?v=20261015-vcompare12'+(audioAttempt++?'&retry='+audioAttempt:'')).catch(error=>{audioModule=null;throw error;});}
   let transcoderModule;
   let transcoderAttempt=0;
-  function loadTranscoder(){return transcoderModule ||= import('./video-compare-transcode.js?v=20261015-vcompare12'+(transcoderAttempt++?'&retry='+transcoderAttempt:'')).catch(error=>{transcoderModule=null;throw error;});}
+  function loadTranscoder(){return transcoderModule ||= import('./video-compare-transcode.js?v=20261208-perf1'+(transcoderAttempt++?'&retry='+transcoderAttempt:'')).catch(error=>{transcoderModule=null;throw error;});}
   function syncPreviewAudio(start=false){
     const enabled=scheme.rows.filter(r=>r.audioEnabled&&runtime.get(r.id)?.ready&&runtime.get(r.id).hasAudio!==false);
     for(const row of scheme.rows){const rt=runtime.get(row.id);if(!rt?.ready)continue;

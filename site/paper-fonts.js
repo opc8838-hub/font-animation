@@ -38,9 +38,9 @@
     document.querySelectorAll(".all-glyphs").forEach(node => { node.textContent = "字符表加载失败，请刷新页面重试。"; });
   });
   document.querySelector("#paper-texture").addEventListener("change", event => {
-    const url = `assets/backgrounds/paper-series/Paper-${event.target.value}.png`;
+    const url = `assets/backgrounds/paper-series/Paper-${event.target.value}.webp`;
     document.documentElement.style.setProperty("--paper-texture", `url("${url}")`);
-    document.querySelector("#download-paper").href = url;
+    document.querySelector("#download-paper").href = url.replace(/\.webp$/, ".png");
   });
   text.addEventListener("input", update);
   size.addEventListener("input", update);

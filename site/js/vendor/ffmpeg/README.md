@@ -21,3 +21,5 @@ Runtime SHA-256:
 }
 
 The editor also distributes a reproducible concatenated MIT client/worker bundle in site/video-compare-transcode.js, built by scripts/bundle-video-compare-converter.mjs. Engine JS/WASM stay unchanged; their pinned SHA-256 values are validated for same-origin and public npm mirror downloads before execution.
+
+Cloudflare Pages: the 32,232,419-byte WASM is distributed losslessly as `core/ffmpeg-core.wasm.gz` (under 25 MiB). The converter uses `DecompressionStream` and validates the original SHA-256 before execution. `window.CellMotionFFmpegBaseURL` may point to an alternate trusted mirror directory containing the pinned uncompressed core files; public npm mirrors are the fallback.

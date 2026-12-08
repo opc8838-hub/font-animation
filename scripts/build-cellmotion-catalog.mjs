@@ -17,6 +17,24 @@ for (const id of pendingRelease) {
   if (!knownIds.has(id)) throw new Error(`Unknown pending effect: ${id}`);
 }
 const videos = {
+  "oddball":"oddball-card",
+  "dither-ascii":"dither-ascii-card",
+  "video-compare":"video-compare-card",
+  "creatorstudio":"creatorstudio-card",
+  "focuswheel":"focuswheel-card",
+  "gradienttype":"gradienttype-card",
+  "glyphrelay":"glyphrelay-card",
+  "wordgather":"wordgather-card",
+  "focusportal":"focusportal-card",
+  "rapidsequence":"rapidsequence-card",
+  "colorcanvas":"colorcanvas-card",
+  "terminalbrand":"terminalbrand-card",
+  "phrasebuild":"phrasebuild-card",
+  "searchtyping":"searchtyping-card",
+  "textswell":"textswell-card",
+  "construct":"construct-card",
+  "crash":"crash-card",
+  "snap":"snap-card",
   'paper-type':'paper-type-card',
   glasswalkers:'glasswalkers-card',
   'letter-slices':'letter-slices-card',
@@ -90,21 +108,21 @@ const showcases = {
   "film-editions": {
     "href": "film-editions.html?from=gallery",
     "poster": "film-editions/previews/poster.jpg",
-    "video": "film-editions/previews/card.mp4",
+    "video": "film-editions/previews/card.mp4?v=20261208-perf1",
     "showcase": true,
     "descriptor": "effects/film-editions.component.json"
   },
   "hand-catch": {
     "href": "hand-catch.html?from=gallery",
     "poster": "hand-catch/previews/hand-catch-poster.png",
-    "video": "hand-catch/previews/hand-catch-card.mp4",
+    "video": "hand-catch/previews/hand-catch-card.mp4?v=20261208-perf1",
     "showcase": "video",
     "descriptor": "effects/hand-catch.component.json"
   },
   "prism-road": {
     "href": "prism-road.html?from=gallery",
     "poster": "prism-road/previews/prism-road-poster.jpg",
-    "video": "prism-road/previews/prism-road-card.mp4",
+    "video": "prism-road/previews/prism-road-card.mp4?v=20261208-perf1",
     "showcase": true,
     "descriptor": "effects/prism-road.component.json"
   }
@@ -122,6 +140,7 @@ for (const [id,name,english,group,description] of rows) {
   if (id === 'live-portal') video = 'live-portal/previews/live-portal-card.mp4?v=20261030';
   if (video && !await exists(video)) throw new Error(`Missing preview: ${video}`);
   if (previewRevisions[id]) { if (poster) poster += `?v=${previewRevisions[id]}`; if (video) video += `?v=${videoRevisions[id] || previewRevisions[id]}`; }
+  if(video) video=video.split("?")[0]+"?v=20261208-perf1";
   effects.push({
     id,name,english,description,
     category:media.has(id)?'media':group,

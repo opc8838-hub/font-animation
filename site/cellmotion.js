@@ -8,8 +8,8 @@ function inCategory(effect, category) {
   return category === 'all' || effect.category === category;
 }
 const escapeHTML = (text) => String(text).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const mediaURL = (url) => `${url}${url.includes('?') ? '&' : '?'}v=20261010-spotlight1`;
-const posterURL = url => window.CellMotionMedia?.posters?.[url] || url;
+const mediaURL = (url) => (/(?:[?&])v=/.test(url) ? url : `${url}${url.includes('?') ? '&' : '?'}v=20261208-perf1`);
+const posterURL = url => window.CellMotionMedia?.posters?.[url] || window.CellMotionMedia?.posters?.[url.split('?')[0]] || url;
 // Native lazy loading may fetch images several screens ahead; keep previews close to view.
 const posterObserver = new IntersectionObserver(entries => {
   for (const entry of entries) {
@@ -24,7 +24,9 @@ const posterObserver = new IntersectionObserver(entries => {
 function observePosters(root) {
   root.querySelectorAll('img[data-poster-src]').forEach(image => posterObserver.observe(image));
 }
+const previewLastUsed=new WeakMap();
 const play = async (video) => { try {
+  previewLastUsed.set(video,performance.now());
   if (!video.getAttribute('src') && video.dataset.src) video.src = mediaURL(video.dataset.src);
   if (!video.getAttribute('poster') && video.dataset.poster) video.poster = video.dataset.poster;
   await video.play(); return true;
@@ -68,7 +70,7 @@ function initRibbon() {
   const items=ribbonSeed.map(seed=>effects.find(effect=>effect.id===seed.id)||seed).filter(effect=>effect?.video && !isPending(effect));
   $('#ribbon-track').innerHTML=items.map(effect=>`<a class="ribbon-card${effect.id==='iconburst'?' is-landscape':''}" href="${effect.href}" aria-label="打开${escapeHTML(effect.name)}${effect.showcase ? '展示页' : '编辑器'}"><span class="ribbon-placeholder" aria-hidden="true">${escapeHTML(effect.name)}</span><img data-poster-src="${posterURL(effect.poster)}" decoding="async" loading="lazy" alt="${escapeHTML(effect.name)}动效"><video data-src="${effect.video}" muted loop playsinline preload="none" aria-hidden="true"></video><span class="ribbon-name">${escapeHTML(effect.name)} ↗</span></a>`).join('');
   const cards=[...ribbon.querySelectorAll('.ribbon-card')];
-  let width=ribbon.clientWidth, cardWidth=0, cardSizes=[], offset=0, previous=0, raf=0, visible=false, hovered=false, focused=false, enabled=!reduced.matches;
+  let width=ribbon.clientWidth, cardWidth=0, cardSizes=[], total=0, centers=[], offset=0, previous=0, raf=0, visible=false, hovered=false, focused=false, enabled=!reduced.matches;
   const videos=cards.map(card=>card.querySelector('video'));
   videos.forEach((video,index)=>{
     const card=cards[index];
@@ -76,29 +78,23 @@ function initRibbon() {
     ['waiting','stalled','error','emptied'].forEach(type=>video.addEventListener(type,()=>card.classList.remove('is-playing')));
   });
   const running=()=>enabled&&visible&&!hovered&&!focused&&!document.hidden;
-  function size(){width=ribbon.clientWidth;const maxHeight=Math.max(100,ribbon.clientHeight-28);cardWidth=Math.max(225,Math.min(370,width*.235));cardSizes=cards.map(card=>{const isLandscape=card.classList.contains('is-landscape');const height=Math.min(isLandscape?cardWidth*9/16:cardWidth*.64,maxHeight);const cardWidthForCard=isLandscape?height*16/9:height/.64;card.style.width=`${cardWidthForCard}px`;card.style.height=`${height}px`;card.style.top=`${Math.max(8,(ribbon.clientHeight-height)/2)}px`;return {width:cardWidthForCard,height};});}
+  function size(){width=ribbon.clientWidth;const maxHeight=Math.max(100,ribbon.clientHeight-28);cardWidth=Math.max(225,Math.min(370,width*.235));cardSizes=cards.map(card=>{const isLandscape=card.classList.contains('is-landscape');const height=Math.min(isLandscape?cardWidth*9/16:cardWidth*.64,maxHeight);const cardWidthForCard=isLandscape?height*16/9:height/.64;card.style.width=`${cardWidthForCard}px`;card.style.height=`${height}px`;card.style.top=`${Math.max(8,(ribbon.clientHeight-height)/2)}px`;return {width:cardWidthForCard,height};});let cursor=0;centers=cardSizes.map(size=>{const center=cursor+size.width/2;cursor+=size.width+18;return center;});total=cursor;}
   function update(time=0){
     raf=0;
     const active=running();
     if(active&&previous)offset+=(Math.min(50,time-previous)/1000)*25;
     previous=time;
-    const gap=18,total=cardSizes.reduce((sum,size)=>sum+size.width+gap,0);let cursor=0;
-    const centers=cardSizes.map(size=>{const center=cursor+size.width/2;cursor+=size.width+gap;return center;});
-    const candidates = centers.map((center, i) => ({ i, x: ((center-offset+total/2)%total+total)%total-total/2 }))
-      .filter(item => Math.abs(item.x)<width*.5 && videos[item.i].previousElementSibling?.naturalWidth>0)
-      .sort((a,b)=>Math.abs(a.x)-Math.abs(b.x));
-    const allowed = new Set(candidates.slice(0, navigator.connection?.saveData ? 1 : 2).map(item=>item.i));
     cards.forEach((card,i)=>{
       const size=cardSizes[i];
       const x=((centers[i]-offset+total/2)%total+total)%total-total/2;
       const n=x/(width*.5), visibleCard=Math.abs(x)<width*.5+size.width*.6;
       card.style.visibility=visibleCard?'visible':'hidden';
-      card.style.transform=`translateX(${x-size.width/2}px) translateY(${-Math.min(1.8,n*n)*17}px) perspective(1050px) rotateY(${-n*19}deg) scaleY(${1+Math.min(1.8,n*n)*.23})`;
-      const video=videos[i], shouldPlay=visibleCard&&active&&allowed.has(i);
+      card.style.transform=`translate3d(${x-size.width/2}px,${-Math.min(1.8,n*n)*17}px,0) perspective(1050px) rotateY(${-n*19}deg) scaleY(${1+Math.min(1.8,n*n)*.23})`;
+      const video=videos[i], shouldPlay=visibleCard&&enabled&&visible&&!document.hidden;
       if(shouldPlay&&video.dataset.active!=='true'){
         video.dataset.active='true';if(!video.getAttribute('src'))video.src=mediaURL(video.dataset.src);
-        play(video).then(()=>{if(video.dataset.active!=='true')video.pause();});
-      }else if(!shouldPlay){video.dataset.active='false';video.pause();card.classList.remove('is-playing');if((!visibleCard||!visible||(active&&!allowed.has(i)))&&video.hasAttribute('src')){video.removeAttribute('src');video.load();}}
+        play(video).then(()=>{if(video.dataset.active!=='true')video.pause();trimPreviews();});
+      }else if(!shouldPlay&&video.dataset.active==='true'){video.dataset.active='false';video.pause();card.classList.remove('is-playing');trimPreviews();}
     });
     if(active)raf=requestAnimationFrame(update);
   }
@@ -113,6 +109,7 @@ function initRibbon() {
   new ResizeObserver(()=>{size();refresh();}).observe(ribbon);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh();},{threshold:.1}).observe(ribbon);
   document.addEventListener('visibilitychange',refresh);
+  reduced.addEventListener('change',()=>{if(reduced.matches){enabled=false;toggle.textContent='?';toggle.setAttribute('aria-pressed','false');}refresh();});
   size();refresh();
   observePosters(ribbon);
 }
@@ -157,11 +154,19 @@ function initFeatured() {
 }
 
 const activePreviews = new Set();
+const previewLimit=()=>navigator.connection?.saveData?4:innerWidth<=760?8:18;
+function trimPreviews(){
+  const loaded=[...document.querySelectorAll('.catalog-preview video[src],.recent-preview video[src],.ribbon-card video[src]')];
+  const budget=innerWidth<=760?14:28;
+  const distance=video=>{const r=video.getBoundingClientRect();return Math.max(0,-r.bottom,r.top-innerHeight,-r.right,r.left-innerWidth);};
+  const idle=loaded.filter(v=>v.paused&&v.dataset.active!=='true'&&v.closest('[data-visible]')?.dataset.visible!=='true').sort((a,b)=>distance(b)-distance(a)||(previewLastUsed.get(a)||0)-(previewLastUsed.get(b)||0));
+  for(let n=loaded.length-budget;n>0&&idle.length;n--){const v=idle.shift();v.removeAttribute('src');v.load();}
+}
 function refillPreviews() {
   if (document.hidden || reduced.matches) return;
   for (const preview of document.querySelectorAll('.catalog-preview[data-visible="true"],.recent-preview[data-visible="true"]')) {
-    if (activePreviews.size >= 2) break;
-    if (!activePreviews.has(preview) && preview.dataset.userPaused !== 'true' && preview.dataset.previewFailed !== 'true') startCard(preview);
+    if (activePreviews.size >= previewLimit()) break;
+    if (!activePreviews.has(preview) && preview.dataset.userPaused !== 'true' && Number(preview.dataset.previewRetries||0)<3) startCard(preview);
   }
 }
 function syncCard(preview,playing) {
@@ -181,28 +186,29 @@ function stopAllCards() {
 }
 async function startCard(preview,{manual=false}={}) {
   const video=preview?.querySelector('video');if(!video)return;
-  if(manual){delete preview.dataset.userPaused;delete preview.dataset.previewFailed;}
-  if(!manual&&!activePreviews.has(preview)&&activePreviews.size>=2)return;
+  if(manual){delete preview.dataset.userPaused;delete preview.dataset.previewRetries;}
+  if(!manual&&!activePreviews.has(preview)&&activePreviews.size>=previewLimit())return;
   if(!manual&&(reduced.matches||preview.dataset.userPaused==='true'||preview.dataset.visible!=='true'||document.hidden))return;
   activePreviews.add(preview);
   const request=String(Number(preview.dataset.playRequest||0)+1);preview.dataset.playRequest=request;
   if(!video.getAttribute('src'))video.src=mediaURL(video.dataset.src);
   const success=await play(video);
   if(preview.dataset.playRequest!==request||(!manual&&preview.dataset.visible!=='true')){video.pause();return;}
-  if(success)syncCard(preview,true);else{preview.dataset.previewFailed='true';stopCard(preview);}
+  if(success){syncCard(preview,true);trimPreviews();}else{preview.dataset.previewRetries=String(Number(preview.dataset.previewRetries||0)+1);stopCard(preview);if(Number(preview.dataset.previewRetries)<3){video.load();setTimeout(refillPreviews,500);}}
 }
 const cardsObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
     const preview=entry.target;preview.dataset.visible=String(entry.isIntersecting);
-    if(!entry.isIntersecting)stopCard(preview);
+    if(!entry.isIntersecting){stopCard(preview);delete preview.dataset.previewRetries;}
   }
   refillPreviews();
 },{threshold:.18});
 // 最近上新: a dense grid so many recent previews are visible at once. Videos load and play only on screen.
+reduced.addEventListener('change',()=>{if(reduced.matches){for(const preview of [...activePreviews])stopCard(preview);}else refillPreviews();});
 const recentObserver=new IntersectionObserver(entries=>{
   for(const entry of entries){
     const preview=entry.target;preview.dataset.visible=String(entry.isIntersecting);
-    if(!entry.isIntersecting)stopCard(preview);
+    if(!entry.isIntersecting){stopCard(preview);delete preview.dataset.previewRetries;}
   }
   refillPreviews();
 },{threshold:.18});
@@ -313,14 +319,15 @@ function initStory() {
 document.addEventListener('visibilitychange',()=>{
   const caseVideos=[...document.querySelectorAll('.case-video')];
   if(document.hidden){hero?.pause();featureVideo?.pause();$('#story-video')?.pause();caseVideos.forEach(video=>video.pause());stopAllCards();document.querySelectorAll('.recent-preview').forEach(preview=>stopCard(preview));}
-  else{if(heroIntent&&heroVisible&&hero)play(hero);if(featuredIntent&&featureVisible&&featureVideo)play(featureVideo);if(storyPreviewWasPlaying)$('#story-video')?.play().catch(()=>{});caseVideos.forEach(video=>{if(video.getBoundingClientRect().top<innerHeight&&video.getBoundingClientRect().bottom>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});});document.querySelectorAll('.catalog-preview[data-visible="true"]').forEach(preview=>startCard(preview));}
+  else{if(heroIntent&&heroVisible&&hero)play(hero);if(featuredIntent&&featureVisible&&featureVideo)play(featureVideo);if(storyPreviewWasPlaying)$('#story-video')?.play().catch(()=>{});caseVideos.forEach(video=>{if(video.getBoundingClientRect().top<innerHeight&&video.getBoundingClientRect().bottom>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});});refillPreviews();}
 });
 async function loadCatalogData() {
   try {
-    const response=await fetch('cellmotion-catalog.json?v=20261205-film-editions');
-
-    if(!response.ok)throw new Error(`Catalog HTTP ${response.status}`);
-    const catalog=await response.json();
+    const [catalog,media]=await Promise.all([
+      window.CellMotionCatalog || fetch('cellmotion-catalog.json?v=20261208-perf1').then(response=>{if(!response.ok)throw new Error(`Catalog HTTP ${response.status}`);return response.json();}),
+      window.CellMotionMedia || fetch('assets/cellmotion/home-media.json?v=20261208-perf1').then(response=>response.ok?response.json():null).catch(()=>null)
+    ]);
+    if(media)window.CellMotionMedia=media;
     effects=document.body.classList.contains('editors-page')
       ? catalog.effects.filter(effect=>!effect.showcase)
       : catalog.effects;
@@ -328,14 +335,13 @@ async function loadCatalogData() {
     // This is editorial ordering only, never a claim that all effects passed review.
     effects.sort((a,b)=>{const ai=catalog.featured.indexOf(a.id),bi=catalog.featured.indexOf(b.id);return(ai<0?999:ai)-(bi<0?999:bi);});
     recent=(catalog.recent||[]).map(item=>({...item,effect:effects.find(effect=>effect.id===item.id)})).filter(item=>item.effect && !isPending(item.effect));
-    initRecent();initCatalog();initFeatured();initStory();
+    initRibbon();initRecent();initCatalog();initFeatured();initStory();
   } catch(error) {
     if($('#catalog-error'))$('#catalog-error').hidden=false;
     console.error('CellMotion catalog:',error);
   }
 }
 
-initRibbon();
 loadCatalogData();
 
 const contactDialog = document.querySelector("#contact-dialog");

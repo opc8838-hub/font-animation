@@ -319,7 +319,7 @@
   async function exportFile(format) {
     if (exporting) return;
     playing = false; start(); busy(true);
-    const scene = clone(state), output = document.createElement('canvas'), exportRenderer = new PaperType.Renderer();
+    const scene = clone(state), output = document.createElement('canvas'), exportRenderer = new PaperType.Renderer(true);
     output.width = scene.width; output.height = scene.height;
     const fps = Number($('exportFps').value), frames = Math.ceil(exportLength() * fps), name = `paper-type-${scene.width}x${scene.height}.${format}`;
     let encoder;
@@ -368,7 +368,7 @@
   }
   window.CellMotionPaperType = { getScheme: () => clone(state), applyScheme: apply, seek,
     get time() { return time; }, get playing() { return playing; }, get ready() { return ready && canvas.dataset.ready === 'true'; },
-    async render(target, seconds) { const scene = clone(state), instance = new PaperType.Renderer(); try { await instance.ready(scene); await instance.prepare(scene, seconds); instance.draw(target, scene, seconds); } finally { instance.dispose(); } }
+    async render(target, seconds) { const scene = clone(state), instance = new PaperType.Renderer(true); try { await instance.ready(scene); await instance.prepare(scene, seconds); instance.draw(target, scene, seconds); } finally { instance.dispose(); } }
   };
   void init();
 })();

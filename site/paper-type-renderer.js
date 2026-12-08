@@ -9,9 +9,9 @@
     return { entrance: entrance / scene.speed, hold: scene.hold / scene.speed, fade: scene.fade / scene.speed,
       duration: (entrance + scene.hold + scene.fade) / scene.speed };
   }
-  function media(row) {
+  function media(row, fullQuality=false) {
     return ['1', '2', '3'].includes(row.paper)
-      ? { url: `assets/backgrounds/paper-series/Paper-${row.paper}.png`, fileType: 'image/png', name: `Paper ${row.paper}` }
+      ? { url: `assets/backgrounds/paper-series/Paper-${row.paper}.${fullQuality?'png':'webp'}`, fileType: fullQuality?'image/png':'image/webp', name: `Paper ${row.paper}` }
       : row.paper === 'upload' ? row.media : null;
   }
   function regions(scene) {
@@ -63,7 +63,7 @@
     return size;
   }
   class PaperTypeRenderer {
-    constructor() { this.backgrounds = new Map(); this.fonts = new Map(); }
+    constructor(fullQuality=false) { this.fullQuality=fullQuality; this.backgrounds = new Map(); this.fonts = new Map(); }
     async ready(scene) {
       const ids = new Set(scene.rows.map(row => row.id));
       for (const [id, runtime] of this.backgrounds) if (!ids.has(id)) { runtime.dispose(); this.backgrounds.delete(id); }
@@ -75,12 +75,12 @@
         }
         let runtime = this.backgrounds.get(row.id);
         if (!runtime) { runtime = CellMotionBackgroundMedia.create(); this.backgrounds.set(row.id, runtime); }
-        await Promise.all([this.fonts.get(key), runtime.setMedia(media(row))]);
+        await Promise.all([this.fonts.get(key), runtime.setMedia(media(row,this.fullQuality))]);
       }));
     }
     async prepare(scene, seconds) {
       const t = ((seconds % timing(scene).duration) + timing(scene).duration) % timing(scene).duration;
-      await Promise.all(scene.rows.map(row => this.backgrounds.get(row.id)?.prepare(t, media(row))));
+      await Promise.all(scene.rows.map(row => this.backgrounds.get(row.id)?.prepare(t, media(row,this.fullQuality))));
     }
     draw(canvas, scene, seconds) {
       this.metrics = new Map();
@@ -93,7 +93,7 @@
         const row = scene.rows[index], reveal = ease((t * scene.speed - index * scene.stagger) / scene.reveal);
         ctx.save(); ctx.translate(rect.x, rect.y); ctx.beginPath(); ctx.rect(0, 0, rect.width, rect.height); ctx.clip();
         ctx.fillStyle = row.backgroundColor; ctx.fillRect(0, 0, rect.width, rect.height);
-        this.backgrounds.get(row.id)?.draw(ctx, rect.width, rect.height, media(row));
+        this.backgrounds.get(row.id)?.draw(ctx, rect.width, rect.height, media(row,this.fullQuality));
         // Work in a 1000-unit paper width; all geometry scales with the panel.
         const scale = rect.width / 1000, h = rect.height / scale;
         ctx.scale(scale, scale); ctx.translate(0, (1 - reveal) * 16);

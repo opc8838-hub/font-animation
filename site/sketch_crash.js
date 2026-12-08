@@ -97,11 +97,11 @@ function preload(){
   tFont[4] = loadFont('assets/NotoSansSC-Regular.ttf');
   pgTextFactor[4] = 0.82;
 
-  holdImage = loadImage("crash_resources/images/3.gif");
+  holdImage = loadImage("images/1cruise.gif");
   pgImage[0] = loadImage("crash_resources/images/0.gif");
   pgImage[1] = loadImage("crash_resources/images/1.gif");
   pgImage[2] = loadImage("crash_resources/images/2.gif");
-  pgImage[3] = loadImage("crash_resources/images/3.gif");
+  pgImage[3] = loadImage("images/1cruise.gif");
   pgImage[4] = loadImage("crash_resources/images/4.gif");
   pgImage[5] = loadImage("crash_resources/images/5.gif");
   pgImage[6] = loadImage("crash_resources/images/6.gif");
