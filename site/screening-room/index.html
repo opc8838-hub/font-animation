@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虚拟放映厅 · CellMotion 案例</title>
+  <meta name="description" content="用一段影片照亮整间虚拟放映厅。看 12 秒预览，读 Blender 和 Python 制作过程，复制规则给 AI。">
+  <meta property="og:title" content="一段影片如何照亮放映厅 · CellMotion">
+  <meta property="og:image" content="https://cellmotion.cn/screening-room/poster.jpg">
+  <link rel="canonical" href="https://cellmotion.cn/screening-room/">
+  <link rel="icon" href="../assets/cellmotion/logo-web.webp" type="image/webp">
+  <link rel="stylesheet" href="../cellmotion.css">
+  <link rel="stylesheet" href="case.css">
+  <script type="module" src="copy-rules.js"></script>
+</head>
+<body>
+  <header class="header wrap screening-header">
+    <a class="brand" href="../" aria-label="CellMotion 首页"><img class="logo-source" src="../assets/cellmotion/logo-web.webp" alt="CellMotion"></a>
+    <nav aria-label="案例导航"><a href="../#stories">成片案例</a><a href="#ai-rules">制作规则</a></nav>
+  </header>
+  <main class="wrap">
+    <div class="screening-intro">
+      <p class="eyebrow">Blender / Python · 制作案例</p>
+      <h1>一段影片<br>如何照亮放映厅</h1>
+      <p>银幕亮起来，墙上有了光，地板上有了倒影。整个房间跟着影片一帧一帧变化。</p>
+    </div>
+    <figure class="screening-film">
+      <video controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" src="excerpt.mp4" aria-label="虚拟放映厅 12 秒无声预览"></video>
+      <figcaption><span>12 秒无声预览</span><a href="https://opc8838-hub.github.io/movie/work/virtual-screening.html">去 Back to Work 看完整影片 ↗</a></figcaption>
+    </figure>
+    <div class="screening-notes">
+      <article class="screening-article" aria-label="完整制作方法">
+        <p>墙面上的颜色、地板上的倒影和观众身上的光，都随银幕正在播放的画面变化。这次放进去的是 B2W 影院专辑，外面的固定镜头持续 34.23 秒。</p>
+<h2>搭一间黑盒放映厅</h2>
+<p>在 Blender 4.2.3 里用 Python 搭约 18 × 22 × 7 米的房间，安排 12 米宽的白幕、深灰哑光墙面和有微细凹凸的黑地板。相机在左前方约 1.6 米高，焦距约 27 毫米。镜头保持固定，画面同时容纳银幕、三位观众和地面拉长的倒影。</p>
+<h2>把影片接进投影机</h2>
+<p>FFmpeg 把片源拆成 2,054 张图，保留 1080p 和 60 帧每秒。把图像序列接到 Blender 顶部聚光灯的颜色输入，用光线方向算出对应的图像位置。对准幕布四角，裁去幕外的光。先用 Cycles 验证亮场、暗场和彩色场三张样片，再决定整片的渲染方式。</p>
+<h2>固定房间的光可以提前算</h2>
+<p>完整样张在本机 CPU 上每帧约 60 秒。照样张耗时推算，逐帧跑完整 Cycles 渲染约 34 小时。固定机位允许提前测量房间对不同位置照明的反应。</p>
+<ol>
+<li>在 Cycles 里分别投放黑白图片、坐标测试图和 8 × 6 分区光图，测量光落到画面各处的亮度、颜色和反射范围。</li>
+<li>每帧从投影片取颜色，用 OpenCV 按银幕四角做透视映射。地面的光泽用不同程度的模糊取样，墙面和天花板吸收分区混合后的颜色。</li>
+<li>用 NumPy 和 Numba 在线性光空间合成，再做 AgX 色调映射。幕沿根据布面的覆盖范围重新拟合四条边，处理样片里出现的白点和细白边。</li>
+<li>从另一次渲染取得人物和镜像覆盖，把接触阴影和人物倒影放进对应帧。人物的受光随银幕变色。</li>
+</ol>
+<p>素材备齐后，最终版 2,054 帧的合成与编码在本机实测约 3 分半。人物单独渲染、光照预计算和调试另计。固定光照的近似依赖同一个机位。换相机、幕布或地板材质后，需要重做校准。</p>
+<h2>观众从关键帧换到真人采集</h2>
+<p>前排是模型与骨骼动画。黑衣观众第一版在唱片墙出现时伸手、前倾并转身，几处动作叠在一起很刻意。最后把双手留在身体旁边，只留轻微的头肩反应。</p>
+<p>右后方先后试过带帽人物和针织开衫人物。最后使用 Volograms 的真人动态扫描，换成蓝色短袖、浅色短裤的观众。原始采集约 7 秒，从中选出安静站立和垂手的片段，避开挥手，再通过变速、重用和暗场衔接融入完整影片。每个采集时刻都有实际的三维网格和纹理，用放映厅原机位重新渲染。</p>
+<h2>交付和核对</h2>
+<p>成片为 1920 × 1080、60 fps、2,054 帧，时长 34.23 秒。保留 B2W 影院专辑的 AAC 音轨，音轨包数据的 SHA-256 与投影片源一致。FFmpeg 完整解码后，抽查亮场、暗场、唱片墙、落脚和片尾，并按原速播放整片。</p>
+<p>验证视频规格用 <code>ffprobe -v error -show_streams film.mp4</code>。检查解码用 <code>ffmpeg -v error -xerror -i film.mp4 -f null -</code>。核对音轨用 <code>ffmpeg -v error -i film.mp4 -map 0:a:0 -c copy -f hash -hash sha256 -</code>。</p>
+<h2>素材与出处</h2>
+<ul>
+<li>放映厅的灵感和初始制作说明来自 <a href="https://x.com/aidoga_lab/status/2129766587033129291">@aidoga_lab 的原帖</a>。原帖公开了可交给 AI 的制作说明。</li>
+<li>本次放映内容为 <a href="https://opc8838-hub.github.io/movie/work/cinema-albums.html">B2W 影院专辑</a>，沿用该片配乐。</li>
+<li>后排动态采集来自 <a href="https://github.com/Volograms/vol_libs/tree/main/examples/example_vologram/vologram_video">Volograms 官方示例</a>。</li>
+</ul>
+<h2>用自己的影片试做</h2>
+<p>打开<a href="ai-prompt.txt">可复制的制作规则</a>，把片源路径和输出目录换成自己的。下载<a href="screening-room-kit.zip">制作资料包</a>可查看公开版代码、空场景和文件用途。换片时，保留自己有权使用的片源、配乐和人物。</p>
+      </article>
+      <section class="rules-panel" id="ai-rules" data-ai-rules aria-labelledby="rules-title">
+        <h2 id="rules-title">用你的影片试做</h2>
+        <p>填好片源和输出路径，就可以把这份指令交给能操作本机 Blender 的 AI。</p>
+        <textarea aria-label="可复制的制作规则" readonly rows="11">请用我自己的影片制作一支固定机位的虚拟放映厅短片。
+
+片源路径：[填入你的影片路径]
+输出目录：[填入保存位置]
+工具：本机 Blender（Python 后台）与 FFmpeg，使用本机可用的渲染设备。
+
+1. 先探测片源的分辨率、帧率、时长、音轨和 Blender 的可用设备。拆出按帧编号的图像序列，从第 1 帧开始，保持原画幅和时间基准。
+2. 搭一间约 18 × 22 × 7 米的黑盒放映厅。白幕约 12 米宽，贴近后墙，幕底略高于地面。墙和天花板用深灰哑光，黑地面带微小凹凸和可见反射。相机固定在左前方胸口高度，以广角斜看银幕，留足地面。
+3. 用天花板上的 Blender 聚光灯作为投影机。把播放帧接入灯光颜色，用光线方向映射图像位置，校准幕布四角并裁掉范围外的光。银幕、墙面和地板随播放内容一起变化，黑画面时让幕布保留一点可辨的亮度。
+4. 在幕前放两位背向镜头的成年观众，右后方再放一位。使用我提供或确认可用的人物素材；如果没有素材，先用轮廓占位并注明。保留自然站姿和轻微视线变化，控制抬手、摆臂和走动幅度。检查着地、遮挡和同步反射。
+5. 先渲染亮场、暗场和彩色场三张样片，检查画面方向、幕布边缘、地面反光和人物比例。测一帧的实际时间并估算整片。若逐帧 Cycles 成本太高，可对固定机位预计算黑场、白场和分区亮图的光照，再按片源每帧颜色合成。运动人物与倒影单独渲染。说明选用的方案和近似的部分。
+6. 在独立输出目录逐帧渲染，保留已生成的帧以便续跑。用 FFmpeg 编成 H.264 MP4，保持与片源一致的时长和帧率，能直接复制时保留原音轨。完整解码并按原速抽查片头、亮场、暗场、人物动作和片尾。
+7. 交付成片、Blender 工程、生成脚本、样张和验收记录。说明素材出处及制作中的取舍。公开内容使用我批准发布的片源、配乐和人物素材。
+</textarea>
+        <button class="button dark" type="button" data-copy-rules hidden>复制给 AI</button>
+        <p role="status" aria-live="polite"></p>
+        <footer>
+          <a href="ai-prompt.txt" download>下载规则</a>
+          <a href="screening-room-kit.zip" download>下载制作资料包</a>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
