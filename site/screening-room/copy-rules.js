@@ -1,24 +1,40 @@
-const rulePanel = document.querySelector("[data-ai-rules]");
-if (rulePanel) {
-  const button = rulePanel.querySelector("[data-copy-rules]");
-  const text = rulePanel.querySelector("textarea");
-  const status = rulePanel.querySelector("[role=status]");
+const rules = document.querySelector("[data-ai-rules]");
+if (rules) {
+  const button = rules.querySelector("[data-copy-rules]");
+  const source = rules.querySelector("textarea");
+  const status = rules.querySelector("[role=status]");
   button.hidden = false;
 
   button.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(text.value);
-      status.textContent = "已复制，可以粘贴给 AI。";
+      await navigator.clipboard.writeText(source.value);
+      status.textContent = status.dataset.copied;
     } catch {
-      text.focus();
-      text.select();
+      const details = source.closest("details");
+      if (details) details.open = true;
+      source.focus();
+      source.select();
       let copied = false;
       try {
         copied = document.execCommand("copy");
       } catch {
-        // Keep the rules selected so the reader can copy them manually.
+        // The selected text remains available for manual copying.
       }
-      status.textContent = copied ? "已复制，可以粘贴给 AI。" : "已选中规则，请使用系统的复制操作。";
+      status.textContent = copied ? status.dataset.copied : status.dataset.selected;
     }
   });
+}
+
+if (document.documentElement.hasAttribute("data-cellmotion-case")) {
+  const mode = new URL(location.href).searchParams.get("lang");
+  try {
+    const preference = localStorage.getItem("cellmotion-site-language");
+    if (mode === "zh" || mode === "en") {
+      localStorage.setItem("cellmotion-site-language", mode);
+    } else if (document.documentElement.lang === "zh-CN" && preference === "en") {
+      location.replace(new URL("en.html" + location.hash, location.href));
+    }
+  } catch {
+    // The language links work with storage disabled.
+  }
 }

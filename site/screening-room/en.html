@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-cellmotion-case>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a film lights a screening room · CellMotion</title>
+  <meta name="description" content="The screen brightens, light reaches the walls and the floor picks up a reflection. The whole room changes frame by frame with the film.">
+  <meta property="og:title" content="How a film lights a screening room · CellMotion">
+  <meta property="og:image" content="https://cellmotion.cn/screening-room/poster.jpg">
+  <link rel="canonical" href="https://cellmotion.cn/screening-room/en.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://cellmotion.cn/screening-room/">
+  <link rel="alternate" hreflang="en" href="https://cellmotion.cn/screening-room/en.html">
+  <link rel="icon" href="../assets/cellmotion/logo-web.webp" type="image/webp">
+  <link rel="stylesheet" href="../cellmotion.css">
+  <link rel="stylesheet" href="case.css?v=20261208-guide">
+  <script type="module" src="copy-rules.js?v=20261208-guide"></script>
+</head>
+<body>
+  <header class="header wrap screening-header">
+    <a class="brand" href="../" aria-label="CellMotion home"><img class="logo-source" src="../assets/cellmotion/logo-web.webp" alt="CellMotion"></a>
+    <nav aria-label="Case study navigation"><a class="cases-link" href="../#stories">Case studies</a><a href="#ai-rules">AI brief</a><span class="screening-lang" aria-label="Language"><a lang="zh-CN" hreflang="zh-CN" href="./?lang=zh">中文</a><span lang="en" aria-current="page">English</span></span></nav>
+  </header>
+  <main class="wrap">
+    <div class="screening-intro">
+      <p class="eyebrow">Blender / Python · Production case study</p>
+      <h1>How a film lights<br>a screening room</h1>
+      <p>The screen brightens, light reaches the walls and the floor picks up a reflection. The whole room changes frame by frame with the film.</p>
+    </div>
+    <figure class="screening-film">
+      <video controls playsinline preload="metadata" poster="poster.jpg" width="1280" height="720" src="excerpt.mp4" aria-label="12-second silent preview"></video>
+      <figcaption><span>12-second silent preview</span><a href="https://opc8838-hub.github.io/movie/work/virtual-screening.html">Watch the full film on Back to Work ↗</a></figcaption>
+    </figure>
+    <div class="screening-notes">
+      <article class="screening-article" aria-label="Full production method">
+        <p>The input is the B2W Cinema Albums film. The output is a fixed-camera shot lasting 34.23 seconds. The projected image, light on the walls and reflections in the foreground all share the same timebase.</p>
+<h2>Start with one frame</h2>
+<p>Download the production kit and run this command from the extracted folder. <code>screening-room.blend</code> contains the room, screen, projector and fixed camera. A test card is included at <code>source-frames/frame_00001.jpg</code>. Substitute your Blender executable path if it is not on your PATH.</p>
+<pre><code class="language-sh">blender -b screening-room.blend -o //review/check_ -F PNG -f 1
+</code></pre>
+<p>The sample should show colored bars on the screen and their reflections on the floor. This checks Blender, the image path and the scene. The kit provides an empty room and a test card. Bring your own footage, audio and audience assets.</p>
+<h2>01 Inspect the source and extract frames</h2>
+<p>Probe the source before picking output settings. Ours was 1920 × 1080 at 60 fps with 2,054 frames. The commands below assume a 16:9 source with constant frame rate. When changing the film, start with a fresh <code>source-frames</code> directory and set the first frame and sequence length in Blender. For variable frame rate, preserve the timestamps or convert to an agreed constant rate.</p>
+<pre><code class="language-sh">ffprobe -v error -show_streams -show_format input.mp4
+ffmpeg -i input.mp4 -map 0:v:0 -fps_mode passthrough \
+  -q:v 2 -start_number 1 source-frames/frame_%05d.jpg
+</code></pre>
+<h2>02 Build the room and align the projector</h2>
+<ol>
+<li>In Blender, build a black-box room around 18 × 22 × 7 m. The matte white screen is 12 m wide and 6.75 m tall, roughly 10 cm above the floor. Use matte dark-gray walls and ceiling, and a glossy black floor with subtle bump.</li>
+<li>Set the camera in the left foreground, about 1.6 m high, and try a 27 mm focal length. Keep the entire screen, three viewers and a long foreground reflection in frame.</li>
+<li>Use the image sequence as the overhead spotlight's color. Intersect the ray with the screen plane in projector coordinates and convert that hit to UVs. Set samples outside the frame to black. Use a test card with four marked corners to catch flips and spill.</li>
+</ol>
+<p>Lock the camera and render one bright, one dark and one saturated frame in Cycles. Check wall bounce and reflections in the bright frame, white edge speckles in the dark frame, and color correspondence in the saturated frame. Our sample took around 60 seconds per frame. Multiplying that by 2,054 gave an estimate for a full path-traced render.</p>
+<h2>03 Precompute the lighting for the locked camera</h2>
+<p>A full Cycles render can write a numbered PNG per frame. Our final used a precomputed alternative. With the camera fixed, each image pixel's response to the projected image can be measured once and reused.</p>
+<ol>
+<li><strong>Calibrate light transport.</strong> <code>calibrate.py</code> renders black, white and coordinate patterns for the baseline, light response and screen mask. <code>tiles.py</code> measures diffuse bounce from an 8 × 6 grid. <code>mirror.py</code> records where the glossy floor samples the screen. Start each script from a clean scene and save its output to the same calibration folder.</li>
+<li><strong>Sample each new frame.</strong> OpenCV applies a perspective mapping to the four screen corners. The floor samples different levels of blur, while walls and ceiling mix color from the lighting zones. NumPy and Numba composite in linear light before AgX tone mapping. The screen matte follows four continuous edges to remove bright edge speckles.</li>
+<li><strong>Composite the audience.</strong> Render the people and their floor mirrors separately in Cycles, with coverage and contact shadows. <code>compose.py</code> tints the audience layer from the current projected frame and composites it back into the room. Dynamic occlusion and indirect light are approximated in this path.</li>
+</ol>
+<p>With all maps and character layers ready, compositing and encoding took about three and a half minutes. That excludes calibration, character rendering and iteration. The fast-render scripts use this case's dimensions, frame rate, screen coordinates and directory layout. Recalibrate and update the parameters if you change the camera, screen or floor.</p>
+<h2>04 Tune the audience at playback speed</h2>
+<p>The two front viewers use rigged models. In an earlier cut, the man in black reached while turning and leaning forward. The release keeps a small head and shoulder reaction. The viewer on the right is a Volograms volumetric capture. The original take is about seven seconds long. Quiet standing and arm-lowering sections were retimed and reused with a transition in a darker section. Each mesh stays paired with its original texture. People and mirrored poses use the same edit map. Check shoe contact and silhouettes at normal speed.</p>
+<h2>05 Encode and verify</h2>
+<p>This example assumes a numbered render sequence at 60 fps and compatible AAC audio. Set the frame rate and filename padding to match your own sequence. If the source audio cannot be copied into MP4, use <code>-c:a aac</code> and record the conversion.</p>
+<pre><code class="language-sh">ffmpeg -framerate 60 -start_number 1 -i render/frame_%04d.png \
+  -i input.mp4 -map 0:v:0 -map '1:a:0?' -c:v libx264 -crf 18 \
+  -pix_fmt yuv420p -c:a copy -movflags +faststart screening-room.mp4
+ffprobe -v error -show_streams screening-room.mp4
+ffmpeg -v error -xerror -i screening-room.mp4 -f null -
+ffmpeg -v error -i screening-room.mp4 -map 0:a:0 -c copy -f hash -hash sha256 -
+</code></pre>
+<p>Check the frame count, duration and aspect ratio. If you copied the audio, compare the source and output audio hashes. Watch the finished film at normal speed, then pause on a dark frame, a screen edge, the viewers' shoes and the ending. Check for missing or corrupt frames on resumes. Keep the project, scripts, sample frames and timing notes.</p>
+<h2>Files and credits</h2>
+<ul>
+<li>The kit includes the empty scene, calibration and compositing scripts, and a test card. The template renders on its own. The final fast composite needs source images, character passes and calibration maps.</li>
+<li>Room and projector inspiration comes from <a href="https://x.com/aidoga_lab/status/2129766587033129291">@aidoga_lab's post</a>. The projected film and audio are from <a href="https://opc8838-hub.github.io/movie/work/cinema-albums.html">B2W Cinema Albums</a>. The rear viewer is from the <a href="https://github.com/Volograms/vol_libs/tree/main/examples/example_vologram/vologram_video">Volograms sample</a>.</li>
+</ul>
+      </article>
+      <section class="rules-panel" id="ai-rules" data-ai-rules aria-labelledby="rules-title">
+        <h2 id="rules-title">Try it with your own film</h2>
+        <p>Copy the full brief for scene setup, calibration, rendering and verification. Fill in your source and output paths, then give it to an AI that can run Blender.</p>
+        <p class="screening-lang" aria-label="Language"><a lang="zh-CN" hreflang="zh-CN" href="./?lang=zh#ai-rules">中文</a><span lang="en" aria-current="page">English</span></p>
+        <button class="button dark" type="button" data-copy-rules hidden>Copy for AI</button>
+        <p role="status" aria-live="polite" data-copied="English brief copied. You can now paste it into your AI." data-selected="English brief selected. Use your system’s copy command."></p>
+        <details>
+          <summary>Read the full brief</summary>
+          <textarea aria-label="Full English production brief" readonly rows="12"># Virtual screening room production brief
+
+Build a short film around a locked-off shot of a virtual screening room. The same frame on the screen should drive the walls, the floor reflection and the light on the audience. Deliver an editable Blender scene, scripts and a finished video.
+
+Source video: [path to my video]
+Output folder: [output path]
+Audience assets: [approved assets, or use placeholder silhouettes for the first pass]
+Delivery format: [match the source by default. For variable frame rate, report it and agree on a delivery rate]
+
+## 1. Inspect the computer and source
+
+- Record the versions and paths for Blender, FFmpeg and ffprobe. Check which CPU or GPU Cycles can use and time an actual sample render.
+- Use ffprobe to record dimensions, aspect ratio, frame rate, duration, audio and frame count where available. Pick three checkpoints: bright, dark and strongly colored.
+- Decode the source to a numbered image sequence starting at 1. Record how source times map to output frames. Keep the original video, source frames and render frames in separate locations.
+
+## 2. Build the room and calibrate the projector
+
+- Use Blender Python in background mode. Make a windowless room around 18 × 22 × 7 m. Put a 12 m wide white screen near the far wall, with its bottom about 10 cm above the floor. For a 16:9 screen the height is 6.75 m. Use matte dark-gray walls and ceiling, with a slightly uneven, glossy black floor.
+- Lock the camera near the left foreground around 1.6 m high, starting with a 27 mm lens. Frame the whole screen, two people in front of it, one person on the right and a long foreground reflection. Set the camera, screen and floor before calibrating light.
+- Put a spotlight overhead. Feed the numbered image sequence into its color. Intersect rays in projector space with the screen plane and convert the hit to 0–1 UV coordinates. Cut light outside the image. Use a marked test card to check all four corners and orientation.
+- Inspect the scene with projector light first. Preserve a trace of brightness on the screen for black frames and let bright frames reveal the walls.
+
+## 3. Render the audience and reflections
+
+- Place two adult viewers facing the screen, with a third standing apart on the darker right side. Start with small head and shoulder movements and planted feet. Judge at normal speed.
+- For volumetric capture, keep each mesh and its corresponding texture together. Pick quiet stretches of standing, looking or lowering a hand. Record any trims, time remapping or reused footage.
+- Check foot contact, shadows, screen occlusion and silhouettes around hands and heads. Mirror people across the floor plane in sync with each pose. Vary reflection softness and falloff with distance and roughness. Avoid cast shadows on the screen that look like additional viewers.
+
+## 4. Review three frames and pick a render path
+
+- Render one bright, one dark and one colored frame in Cycles. Check all screen edges, orientation, wall light, the floor reflection, and the viewers&#x27; scale. Record per-frame time and the estimated total.
+- For full Cycles rendering, save numbered PNGs in batches. Detect missing or corrupt frames before resuming a batch.
+- For a fixed scene, precompute a black and white pass for baseline and response, coordinate test patterns for reflection sampling, and an 8 × 6 set of lighting zones for diffuse bounce. In the composite, map every source frame to the four screen corners, sample the reflected image and mix in linear light before tone mapping. Render characters and reflections separately and tint them from the projected image. Report the approximations. Recalibrate after changing the camera, screen or floor.
+
+## 5. Encode and verify
+
+- Deliver an H.264 MP4 in yuv420p with faststart and the agreed timing. Copy compatible audio or encode it as AAC and document the change.
+- Compare image-sequence count, frame rate, start and end against the source and finished video. Fully decode the result in FFmpeg. Compare the audio stream SHA-256 if it was copied. Watch the entire film at normal speed and pause to inspect bright and dark scenes, screen edges, feet, reflections and the ending.
+- Deliver the Blender project, readable scripts, three samples, the video and a short verification report. Include commands, asset credits, measured times and files needed to reproduce the result. Publish only assets I have approved.
+</textarea>
+        </details>
+        <footer>
+          <a href="ai-prompt.en.txt" download>Download English brief</a>
+          <a href="screening-room-kit.zip" download>Download production kit</a>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
