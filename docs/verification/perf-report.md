@@ -18,22 +18,22 @@ The independent reconstructed Git baseline is below. Local timing is not a produ
 
 | Device | Page | Requests | Transfer bytes | Dictionary | Playing | DCL ms | Errors | HTTP errors |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| desktop | index.html | 19 | 1668172 | 0 | 18 | 206 | 0 | 0 |
-| desktop | cellmotion-components.html | 19 | 945802 | 0 | 8 | 55 | 0 | 0 |
-| desktop | cellmotion-editors.html | 16 | 823193 | 0 | 9 | 59 | 0 | 0 |
-| desktop | oddball.html | 18 | 1587395 | 0 | - | 93 | 0 | 0 |
-| desktop | dither-ascii.html | 27 | 2973748 | 0 | - | 43 | 0 | 0 |
-| desktop | video-compare.html | 32 | 3283572 | 0 | - | 233 | 0 | 0 |
-| desktop | typecascade.html | 105 | 37460826 | 0 | - | 453 | 0 | 0 |
-| desktop | paper-fonts.html | 9 | 671859 | 0 | - | 19 | 0 | 0 |
-| mobile | index.html | 17 | 1118293 | 0 | 8 | 99 | 0 | 0 |
-| mobile | cellmotion-components.html | 17 | 847700 | 0 | 8 | 56 | 0 | 0 |
-| mobile | cellmotion-editors.html | 17 | 847700 | 0 | 8 | 50 | 0 | 0 |
-| mobile | oddball.html | 18 | 1587395 | 0 | - | 88 | 0 | 0 |
-| mobile | dither-ascii.html | 27 | 2973748 | 0 | - | 51 | 0 | 0 |
-| mobile | video-compare.html | 31 | 3075800 | 0 | - | 182 | 0 | 0 |
-| mobile | typecascade.html | 105 | 37460826 | 0 | - | 358 | 0 | 0 |
-| mobile | paper-fonts.html | 9 | 671859 | 0 | - | 22 | 0 | 0 |
+| desktop | index.html | 20 | 1715673 | 0 | 18 | 223 | 0 | 0 |
+| desktop | cellmotion-components.html | 19 | 945802 | 0 | 9 | 60 | 0 | 0 |
+| desktop | cellmotion-editors.html | 16 | 823193 | 0 | 9 | 52 | 0 | 0 |
+| desktop | oddball.html | 18 | 1587395 | 0 | - | 102 | 0 | 0 |
+| desktop | dither-ascii.html | 27 | 2973748 | 0 | - | 48 | 0 | 0 |
+| desktop | video-compare.html | 32 | 3283572 | 0 | - | 223 | 0 | 0 |
+| desktop | typecascade.html | 105 | 37460826 | 0 | - | 396 | 0 | 0 |
+| desktop | paper-fonts.html | 9 | 671859 | 0 | - | 25 | 0 | 0 |
+| mobile | index.html | 18 | 1165794 | 0 | 8 | 106 | 0 | 0 |
+| mobile | cellmotion-components.html | 17 | 847700 | 0 | 8 | 49 | 0 | 0 |
+| mobile | cellmotion-editors.html | 17 | 847700 | 0 | 8 | 55 | 0 | 0 |
+| mobile | oddball.html | 18 | 1587395 | 0 | - | 94 | 0 | 0 |
+| mobile | dither-ascii.html | 27 | 2973748 | 0 | - | 50 | 0 | 0 |
+| mobile | video-compare.html | 31 | 3075800 | 0 | - | 187 | 0 | 0 |
+| mobile | typecascade.html | 105 | 37460826 | 0 | - | 435 | 0 | 0 |
+| mobile | paper-fonts.html | 9 | 671859 | 0 | - | 25 | 0 | 0 |
 
 Initial component library playback: desktop: 6, mobile: 4
 
@@ -48,7 +48,7 @@ PASS: controlled offline component library reload
 - PASS saveData: 4 automatic videos; visibility resume in saveData mode
 - PASS construct.html: live canvas, no HTTP/page errors
 - PASS crash.html: live canvas, no HTTP/page errors
-- PASS Oddball PNG export: 19686 bytes
+- PASS Oddball PNG export: 19769 bytes
 - PASS Oddball GIF export: 612911 bytes
 - PASS Oddball MP4 export: 99638 bytes
 - PASS paper-type original texture PNG export: 2455825 bytes

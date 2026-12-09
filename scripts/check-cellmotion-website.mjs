@@ -13,6 +13,7 @@ for(const page of pages){
   for(const [,value]of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
     if(/^(?:https?:|data:|#)/.test(value)||value==='./')continue;
     const target=new URL(value,site);target.search='';target.hash='';
+    if(target.pathname.endsWith('/'))target.pathname+='index.html';
     assert((await stat(fileURLToPath(target))).isFile(),`${page}: missing ${value}`);checked++;
   }
   assert(html.includes('site-preferences.js'),`${page}: missing global language/theme controls`);
