@@ -1,0 +1,39 @@
+# Virtual screening room production brief
+
+Build a short film around a locked-off shot of a virtual screening room. The same frame on the screen should drive the walls, the floor reflection and the light on the audience. Deliver an editable Blender scene, scripts and a finished video.
+
+Source video: [path to my video]
+Output folder: [output path]
+Audience assets: [approved assets, or use placeholder silhouettes for the first pass]
+Delivery format: [match the source by default. For variable frame rate, report it and agree on a delivery rate]
+
+## 1. Inspect the computer and source
+
+- Record the versions and paths for Blender, FFmpeg and ffprobe. Check which CPU or GPU Cycles can use and time an actual sample render.
+- Use ffprobe to record dimensions, aspect ratio, frame rate, duration, audio and frame count where available. Pick three checkpoints: bright, dark and strongly colored.
+- Decode the source to a numbered image sequence starting at 1. Record how source times map to output frames. Keep the original video, source frames and render frames in separate locations.
+
+## 2. Build the room and calibrate the projector
+
+- Use Blender Python in background mode. Make a windowless room around 18 × 22 × 7 m. Put a 12 m wide white screen near the far wall, with its bottom about 10 cm above the floor. For a 16:9 screen the height is 6.75 m. Use matte dark-gray walls and ceiling, with a slightly uneven, glossy black floor.
+- Lock the camera near the left foreground around 1.6 m high, starting with a 27 mm lens. Frame the whole screen, two people in front of it, one person on the right and a long foreground reflection. Set the camera, screen and floor before calibrating light.
+- Put a spotlight overhead. Feed the numbered image sequence into its color. Intersect rays in projector space with the screen plane and convert the hit to 0–1 UV coordinates. Cut light outside the image. Use a marked test card to check all four corners and orientation.
+- Inspect the scene with projector light first. Preserve a trace of brightness on the screen for black frames and let bright frames reveal the walls.
+
+## 3. Render the audience and reflections
+
+- Place two adult viewers facing the screen, with a third standing apart on the darker right side. Start with small head and shoulder movements and planted feet. Judge at normal speed.
+- For volumetric capture, keep each mesh and its corresponding texture together. Pick quiet stretches of standing, looking or lowering a hand. Record any trims, time remapping or reused footage.
+- Check foot contact, shadows, screen occlusion and silhouettes around hands and heads. Mirror people across the floor plane in sync with each pose. Vary reflection softness and falloff with distance and roughness. Avoid cast shadows on the screen that look like additional viewers.
+
+## 4. Review three frames and pick a render path
+
+- Render one bright, one dark and one colored frame in Cycles. Check all screen edges, orientation, wall light, the floor reflection, and the viewers' scale. Record per-frame time and the estimated total.
+- For full Cycles rendering, save numbered PNGs in batches. Detect missing or corrupt frames before resuming a batch.
+- For a fixed scene, precompute a black and white pass for baseline and response, coordinate test patterns for reflection sampling, and an 8 × 6 set of lighting zones for diffuse bounce. In the composite, map every source frame to the four screen corners, sample the reflected image and mix in linear light before tone mapping. Render characters and reflections separately and tint them from the projected image. Report the approximations. Recalibrate after changing the camera, screen or floor.
+
+## 5. Encode and verify
+
+- Deliver an H.264 MP4 in yuv420p with faststart and the agreed timing. Copy compatible audio or encode it as AAC and document the change.
+- Compare image-sequence count, frame rate, start and end against the source and finished video. Fully decode the result in FFmpeg. Compare the audio stream SHA-256 if it was copied. Watch the entire film at normal speed and pause to inspect bright and dark scenes, screen edges, feet, reflections and the ending.
+- Deliver the Blender project, readable scripts, three samples, the video and a short verification report. Include commands, asset credits, measured times and files needed to reproduce the result. Publish only assets I have approved.

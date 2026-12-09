@@ -29,3 +29,13 @@
 @media(max-width:540px){.case-gallery-hint{display:block;margin:-13px 0 13px;color:#807a73;font-size:10px}.story-showcase{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,64vw);gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:0 18px 22px;margin-inline:-18px;scrollbar-width:thin}.case-phone-card{width:100%;scroll-snap-align:center}.iphone-frame{padding:2px;border-radius:28px;box-shadow:0 15px 32px #17151c30,0 2px 7px #17151c22,inset 0 0 0 1px #ffffff5c}.iphone-screen{border-radius:26px}.dynamic-island{top:5px;height:10px}.iphone-frame:before,.iphone-frame:after{display:none}.case-phone-card figcaption{padding:9px 1px 0;gap:4px}.case-phone-card figcaption small{font-size:7px;letter-spacing:1px}.case-phone-card figcaption strong{font-size:10px}.case-toggle{width:24px;height:24px;font-size:8px}.own-film{margin-top:0}.own-film-preview{width:100%;max-width:200px}}
 
 .ribbon-card .ribbon-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#6e6875;background:#f8f7fa;font-size:20px;letter-spacing:.08em}.ribbon-card video{opacity:0}.ribbon-card.is-playing video{opacity:1}
+
+.screening-story-link{display:grid;grid-template-columns:minmax(160px,224px) minmax(0,1fr) auto;align-items:center;gap:22px;margin:26px 0;padding:14px;border:1px solid var(--line);color:inherit}
+.screening-story-link img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#171717}
+.screening-story-link small,.screening-story-link strong,.screening-story-link span span{display:block}
+.screening-story-link small{font-size:11px;letter-spacing:.11em;margin-bottom:5px}
+.screening-story-link strong{font-size:21px;line-height:1.25}
+.screening-story-link span span{font-size:14px;line-height:1.55;margin-top:5px}
+.screening-story-link:hover strong{text-decoration:underline;text-underline-offset:.18em}
+.screening-story-arrow{font-size:22px;margin-inline-end:6px}
+@media(max-width:540px){.screening-story-link{grid-template-columns:minmax(0,1fr) auto;gap:11px;padding:12px}.screening-story-link img{grid-column:1/-1}}
