@@ -43,6 +43,7 @@ const videos = {
 const media = new Set(['patentcount','botvoice','patentwall','animalwave','video-compare','curvedgallery','mediacascade','beforeafter','shutterafter','phoneframe','laptopframe','orbitgallery','moodboard']);
 // Newest releases first, shown on the homepage as 最近上新. Dates are the public release of each editor.
 const recent = [
+  ["vinyl-deck","2026-12-09"],
   ["film-editions","2026-12-05"],
   ["hand-catch","2026-11-20"],
   ["prism-road","2026-11-19"],
@@ -87,6 +88,14 @@ previewRevisions['paper-type'] = '20261105-1';
 const videoRevisions = { switchdrop:'20261012-round-hold1' };
 async function exists(path) { try { await access(new URL(path, site)); return true; } catch { return false; } }
 const showcases = {
+  "vinyl-deck": {
+    href: "vinyl-deck.html?from=gallery",
+    poster: "final_vinyl-deck.png",
+    video: "vinyl-deck/card.mp4",
+    showcase: true,
+    descriptor: "effects/vinyl-deck.component.json",
+    webComponent: { preview: "vinyl-deck.html", descriptor: "effects/vinyl-deck.component.json" }
+  },
   "film-editions": {
     "href": "film-editions.html?from=gallery",
     "poster": "film-editions/previews/poster.jpg",

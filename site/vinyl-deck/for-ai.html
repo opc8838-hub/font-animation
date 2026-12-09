@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="黑胶唱机的制作方法、AI 提示词和网页嵌入示例。">
+  <title>黑胶唱机 · For AI · CellMotion</title>
+  <link rel="icon" href="../assets/cellmotion/logo-web.webp">
+  <link rel="stylesheet" href="../cellmotion.css">
+  <link rel="stylesheet" href="../cellmotion-hero.css">
+  <link rel="stylesheet" href="../cellmotion-type.css">
+  <link rel="stylesheet" href="../cellmotion-layout.css">
+  <link rel="stylesheet" href="../site-preferences.css">
+  <link rel="stylesheet" href="showcase.css?v=three-finishes">
+  <script defer src="../site-preferences.js"></script>
+  <script type="module" src="for-ai.js?v=empty-platter"></script>
+</head>
+<body class="vinyl-guide" data-vinyl-page="guide" data-no-translate>
+  <a class="skip-link" href="#main" data-vinyl-text="skip">跳到内容</a>
+  <header class="header wrap">
+    <a class="brand original-brand" href="../" aria-label="CellMotion"><img class="logo-source" src="../assets/cellmotion/logo-web.webp" alt="CellMotion"></a>
+    <nav aria-label="CellMotion"><a href="../cellmotion-components.html" data-vinyl-text="library">组件库</a><a href="../" data-vinyl-text="home">首页</a></nav>
+    <div class="header-actions"></div>
+  </header>
+
+  <main id="main" class="vinyl-main">
+    <section class="guide-lead" aria-labelledby="guide-title">
+      <a class="guide-back" href="../vinyl-deck.html" data-vinyl-text="back">返回黑胶唱机</a>
+      <h1 id="guide-title" data-vinyl-text="guideHeading">黑胶唱机 · For AI</h1>
+      <p data-vinyl-text="guideIntro">制作方法、可复制提示词和接入示例。</p>
+      <div class="guide-actions">
+        <a class="guide-action" href="../effects/vinyl-deck.component.json" data-vinyl-text="descriptor" download>下载组件说明 JSON</a>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-method">
+      <h2 id="guide-method" data-vinyl-text="method">制作方法</h2>
+      <div class="guide-steps">
+        <article class="guide-step"><h3 data-vinyl-text="renderHeading">01　Blender 渲染</h3><p data-vinyl-text="renderBody"></p></article>
+        <article class="guide-step"><h3 data-vinyl-text="layerHeading">02　分层和唱臂姿态</h3><p data-vinyl-text="layerBody"></p></article>
+        <article class="guide-step"><h3 data-vinyl-text="motorHeading">03　网页播放</h3><p data-vinyl-text="motorBody"></p></article>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-prompt">
+      <div class="guide-block-heading">
+        <h2 id="guide-prompt" data-vinyl-text="promptHeading">制作提示词</h2>
+        <div class="guide-copy-tools">
+          <button class="guide-action" type="button" data-copy="vinyl-production-prompt" data-vinyl-text="copyPrompt">复制提示词</button>
+          <span class="guide-copy-status" role="status"></span>
+        </div>
+      </div>
+      <pre class="guide-code" id="vinyl-production-prompt" tabindex="0" data-vinyl-text="prompt"></pre>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-embed">
+      <div class="guide-block-heading">
+        <h2 id="guide-embed" data-vinyl-text="embedHeading">嵌入代码</h2>
+        <div class="guide-copy-tools">
+          <button class="guide-action" type="button" data-copy="vinyl-embed" data-vinyl-text="copyCode">复制代码</button>
+          <span class="guide-copy-status" role="status"></span>
+        </div>
+      </div>
+      <p data-vinyl-text="embedHelp"></p>
+      <pre class="guide-code" id="vinyl-embed" tabindex="0"></pre>
+    </section>
+
+    <section class="guide-section" aria-labelledby="guide-timing">
+      <h2 id="guide-timing" data-vinyl-text="timing">参考时序</h2>
+      <p data-vinyl-text="timingBody"></p>
+    </section>
+
+    <footer class="guide-section" aria-labelledby="guide-sources">
+      <h2 id="guide-sources" data-vinyl-text="sources">素材与许可</h2>
+      <div class="vinyl-credits">
+        <a href="https://github.com/madebyalexander/vinyl-deck" data-vinyl-text="project">上游 vinyl-deck 源码</a>
+        <a href="ASSETS.md" data-vinyl-text="assets">渲染与素材说明</a>
+        <a href="LICENSE.txt" data-vinyl-text="licence">MIT 许可证</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

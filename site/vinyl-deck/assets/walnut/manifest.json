@@ -1,0 +1,2232 @@
+{
+  "name": "Walnut",
+  "version": 1,
+  "density": {
+    "1x": "<file>",
+    "2x": "<file without .webp>@2x.webp"
+  },
+  "stage": {
+    "w": 1019,
+    "h": 661
+  },
+  "order": [
+    "deck",
+    "record",
+    "label",
+    "sheen",
+    "spindle",
+    "arm"
+  ],
+  "deck": {
+    "file": "deck.webp",
+    "note": "empty platter, no tonearm, no record; full stage; no page shadow (the Quiet frames dropped page shadows)"
+  },
+  "record": {
+    "file": "../shared/record.webp",
+    "size": 576,
+    "labelRadius": 0.33422,
+    "labelBrightness": 1,
+    "note": "top-down disc, edge = unit circle of record space; label circle transparent (draw the cover under it, clipped to labelRadius); radially symmetric, so only the label shows the spin"
+  },
+  "platter": {
+    "matrix": [
+      192.15461,
+      111.02191,
+      -192.15464,
+      111.02188,
+      444.639,
+      226.447
+    ],
+    "recordZ": 1,
+    "zPerMm": [
+      0,
+      -1.4738
+    ],
+    "note": "maps record space [-1,1]² (u right, v down, top-down view) to stage px. Element of s×s px, transform-origin 0 0: transform: matrix(M) rotate(θ) scale(2/s) translate(-s/2px,-s/2px). Positive θ = clockwise from above = playing direction. zPerMm: stage offset per mm of height (the record lands from 6 mm)."
+  },
+  "sheen": {
+    "file": "../shared/sheen.webp",
+    "blend": "screen",
+    "note": "full stage, static, over the record and the label; show only with the record"
+  },
+  "spindle": {
+    "file": "../shared/spindle.webp",
+    "x": 437,
+    "y": 203,
+    "w": 15,
+    "h": 28,
+    "note": "the spindle tip above the record and its label; above sheen, below the arm"
+  },
+  "arm": {
+    "pivot": [
+      840.439,
+      301.869
+    ],
+    "angleUnit": "deg",
+    "angleSense": "clockwise from above; 0 = on its rest, grows toward the spindle",
+    "lift": {
+      "0": "lowered: on the record (or on its rest at angle 0)",
+      "1": "lifted",
+      "liftMm": "tip height above the record (mm): each yaw angle has a column of heights in 1 mm steps where the arm lifts or lowers (rest: cradle → hover 18 mm; lead-in: record → 18 mm; past it: record → pause 6 mm) and only the swing heights between the rest and the lead-in"
+    },
+    "levels": {
+      "rest": 1.82,
+      "play": 0.2,
+      "cue": 10,
+      "hover": 18,
+      "pause": 6,
+      "swing": [
+        6,
+        10,
+        18
+      ],
+      "note": "mm above the record: rest = on the cradle, play = on the record, cue = ready over the lead-in, hover = the lift on the hover swing, pause = the needle lifted in place, swing = the heights every column between the rest and the lead-in has"
+    },
+    "poses": {
+      "rest": {
+        "angle": 0,
+        "lift": 0,
+        "liftMm": 1.82
+      },
+      "ready": {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 10
+      },
+      "playStart": {
+        "angle": 30.02,
+        "lift": 0,
+        "liftMm": 0.2
+      },
+      "runout": {
+        "angle": 51.73,
+        "lift": 0,
+        "liftMm": 0.2
+      }
+    },
+    "note": "sprites include the arm shadow (semi-transparent). Draw the two yaw columns either side of the angle and in each the two heights either side of the tip height, crossfaded bilinearly (plus-lighter); turn each by its residual yaw δ about the pivot as translate(pivot) · L·rotate(δ)·L⁻¹ · translate(-pivot), L = the 2×2 of platter.matrix (exact at pivot height).",
+    "frames": [
+      {
+        "angle": 0,
+        "lift": 0,
+        "liftMm": 1.82,
+        "file": "../shared/arm/0000-018.webp",
+        "x": 419,
+        "y": 207,
+        "w": 594,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/0000-030.webp",
+        "x": 408,
+        "y": 207,
+        "w": 606,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/0000-040.webp",
+        "x": 413,
+        "y": 207,
+        "w": 601,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/0000-050.webp",
+        "x": 407,
+        "y": 207,
+        "w": 607,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0000-060.webp",
+        "x": 407,
+        "y": 207,
+        "w": 607,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 7,
+        "file": "../shared/arm/0000-070.webp",
+        "x": 407,
+        "y": 207,
+        "w": 607,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 8,
+        "file": "../shared/arm/0000-080.webp",
+        "x": 408,
+        "y": 207,
+        "w": 606,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 9,
+        "file": "../shared/arm/0000-090.webp",
+        "x": 408,
+        "y": 207,
+        "w": 606,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0000-100.webp",
+        "x": 404,
+        "y": 207,
+        "w": 610,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 11,
+        "file": "../shared/arm/0000-110.webp",
+        "x": 348,
+        "y": 207,
+        "w": 666,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 12,
+        "file": "../shared/arm/0000-120.webp",
+        "x": 347,
+        "y": 207,
+        "w": 667,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 13,
+        "file": "../shared/arm/0000-130.webp",
+        "x": 347,
+        "y": 207,
+        "w": 667,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 14,
+        "file": "../shared/arm/0000-140.webp",
+        "x": 347,
+        "y": 207,
+        "w": 668,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 15,
+        "file": "../shared/arm/0000-150.webp",
+        "x": 347,
+        "y": 207,
+        "w": 668,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 16,
+        "file": "../shared/arm/0000-160.webp",
+        "x": 400,
+        "y": 207,
+        "w": 615,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 17,
+        "file": "../shared/arm/0000-170.webp",
+        "x": 404,
+        "y": 207,
+        "w": 611,
+        "h": 380
+      },
+      {
+        "angle": 0,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0000-180.webp",
+        "x": 405,
+        "y": 207,
+        "w": 610,
+        "h": 380
+      },
+      {
+        "angle": 1.36,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0136-060.webp",
+        "x": 404,
+        "y": 207,
+        "w": 610,
+        "h": 380
+      },
+      {
+        "angle": 1.36,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0136-100.webp",
+        "x": 347,
+        "y": 207,
+        "w": 667,
+        "h": 380
+      },
+      {
+        "angle": 1.36,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0136-180.webp",
+        "x": 389,
+        "y": 207,
+        "w": 626,
+        "h": 380
+      },
+      {
+        "angle": 2.73,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0273-060.webp",
+        "x": 396,
+        "y": 207,
+        "w": 617,
+        "h": 380
+      },
+      {
+        "angle": 2.73,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0273-100.webp",
+        "x": 347,
+        "y": 207,
+        "w": 667,
+        "h": 380
+      },
+      {
+        "angle": 2.73,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0273-180.webp",
+        "x": 385,
+        "y": 207,
+        "w": 629,
+        "h": 380
+      },
+      {
+        "angle": 4.09,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0409-060.webp",
+        "x": 347,
+        "y": 207,
+        "w": 666,
+        "h": 380
+      },
+      {
+        "angle": 4.09,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0409-100.webp",
+        "x": 394,
+        "y": 207,
+        "w": 619,
+        "h": 380
+      },
+      {
+        "angle": 4.09,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0409-180.webp",
+        "x": 389,
+        "y": 207,
+        "w": 625,
+        "h": 380
+      },
+      {
+        "angle": 5.46,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0546-060.webp",
+        "x": 347,
+        "y": 207,
+        "w": 666,
+        "h": 380
+      },
+      {
+        "angle": 5.46,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0546-100.webp",
+        "x": 382,
+        "y": 207,
+        "w": 631,
+        "h": 380
+      },
+      {
+        "angle": 5.46,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0546-180.webp",
+        "x": 380,
+        "y": 207,
+        "w": 634,
+        "h": 380
+      },
+      {
+        "angle": 6.82,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0682-060.webp",
+        "x": 347,
+        "y": 207,
+        "w": 668,
+        "h": 379
+      },
+      {
+        "angle": 6.82,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0682-100.webp",
+        "x": 381,
+        "y": 207,
+        "w": 633,
+        "h": 380
+      },
+      {
+        "angle": 6.82,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0682-180.webp",
+        "x": 378,
+        "y": 207,
+        "w": 636,
+        "h": 380
+      },
+      {
+        "angle": 8.19,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0819-060.webp",
+        "x": 379,
+        "y": 207,
+        "w": 637,
+        "h": 379
+      },
+      {
+        "angle": 8.19,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0819-100.webp",
+        "x": 273,
+        "y": 207,
+        "w": 742,
+        "h": 379
+      },
+      {
+        "angle": 8.19,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0819-180.webp",
+        "x": 377,
+        "y": 207,
+        "w": 637,
+        "h": 380
+      },
+      {
+        "angle": 9.55,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/0955-060.webp",
+        "x": 380,
+        "y": 207,
+        "w": 636,
+        "h": 378
+      },
+      {
+        "angle": 9.55,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/0955-100.webp",
+        "x": 378,
+        "y": 207,
+        "w": 638,
+        "h": 379
+      },
+      {
+        "angle": 9.55,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/0955-180.webp",
+        "x": 377,
+        "y": 207,
+        "w": 638,
+        "h": 380
+      },
+      {
+        "angle": 10.92,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1092-060.webp",
+        "x": 378,
+        "y": 207,
+        "w": 639,
+        "h": 378
+      },
+      {
+        "angle": 10.92,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1092-100.webp",
+        "x": 375,
+        "y": 207,
+        "w": 642,
+        "h": 379
+      },
+      {
+        "angle": 10.92,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1092-180.webp",
+        "x": 375,
+        "y": 207,
+        "w": 641,
+        "h": 380
+      },
+      {
+        "angle": 12.28,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1228-060.webp",
+        "x": 375,
+        "y": 207,
+        "w": 642,
+        "h": 376
+      },
+      {
+        "angle": 12.28,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1228-100.webp",
+        "x": 374,
+        "y": 207,
+        "w": 643,
+        "h": 378
+      },
+      {
+        "angle": 12.28,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1228-180.webp",
+        "x": 374,
+        "y": 207,
+        "w": 643,
+        "h": 379
+      },
+      {
+        "angle": 13.65,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1365-060.webp",
+        "x": 376,
+        "y": 207,
+        "w": 641,
+        "h": 375
+      },
+      {
+        "angle": 13.65,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1365-100.webp",
+        "x": 374,
+        "y": 207,
+        "w": 643,
+        "h": 377
+      },
+      {
+        "angle": 13.65,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1365-180.webp",
+        "x": 373,
+        "y": 207,
+        "w": 644,
+        "h": 379
+      },
+      {
+        "angle": 15.01,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1501-060.webp",
+        "x": 375,
+        "y": 207,
+        "w": 643,
+        "h": 372
+      },
+      {
+        "angle": 15.01,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1501-100.webp",
+        "x": 375,
+        "y": 207,
+        "w": 642,
+        "h": 375
+      },
+      {
+        "angle": 15.01,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1501-180.webp",
+        "x": 374,
+        "y": 207,
+        "w": 643,
+        "h": 378
+      },
+      {
+        "angle": 16.38,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1638-060.webp",
+        "x": 375,
+        "y": 207,
+        "w": 643,
+        "h": 367
+      },
+      {
+        "angle": 16.38,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1638-100.webp",
+        "x": 374,
+        "y": 207,
+        "w": 644,
+        "h": 373
+      },
+      {
+        "angle": 16.38,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1638-180.webp",
+        "x": 367,
+        "y": 207,
+        "w": 650,
+        "h": 378
+      },
+      {
+        "angle": 17.74,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1774-060.webp",
+        "x": 376,
+        "y": 207,
+        "w": 642,
+        "h": 362
+      },
+      {
+        "angle": 17.74,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1774-100.webp",
+        "x": 377,
+        "y": 207,
+        "w": 641,
+        "h": 368
+      },
+      {
+        "angle": 17.74,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1774-180.webp",
+        "x": 387,
+        "y": 207,
+        "w": 631,
+        "h": 376
+      },
+      {
+        "angle": 19.11,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/1911-060.webp",
+        "x": 378,
+        "y": 207,
+        "w": 640,
+        "h": 357
+      },
+      {
+        "angle": 19.11,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/1911-100.webp",
+        "x": 379,
+        "y": 207,
+        "w": 639,
+        "h": 364
+      },
+      {
+        "angle": 19.11,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/1911-180.webp",
+        "x": 397,
+        "y": 207,
+        "w": 621,
+        "h": 375
+      },
+      {
+        "angle": 20.47,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2047-060.webp",
+        "x": 374,
+        "y": 207,
+        "w": 644,
+        "h": 352
+      },
+      {
+        "angle": 20.47,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2047-100.webp",
+        "x": 389,
+        "y": 207,
+        "w": 629,
+        "h": 359
+      },
+      {
+        "angle": 20.47,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2047-180.webp",
+        "x": 399,
+        "y": 207,
+        "w": 619,
+        "h": 371
+      },
+      {
+        "angle": 21.83,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2183-060.webp",
+        "x": 390,
+        "y": 207,
+        "w": 628,
+        "h": 349
+      },
+      {
+        "angle": 21.83,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2183-100.webp",
+        "x": 396,
+        "y": 207,
+        "w": 622,
+        "h": 353
+      },
+      {
+        "angle": 21.83,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2183-180.webp",
+        "x": 404,
+        "y": 207,
+        "w": 614,
+        "h": 367
+      },
+      {
+        "angle": 23.2,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2320-060.webp",
+        "x": 383,
+        "y": 207,
+        "w": 635,
+        "h": 343
+      },
+      {
+        "angle": 23.2,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2320-100.webp",
+        "x": 403,
+        "y": 207,
+        "w": 615,
+        "h": 348
+      },
+      {
+        "angle": 23.2,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2320-180.webp",
+        "x": 403,
+        "y": 207,
+        "w": 615,
+        "h": 361
+      },
+      {
+        "angle": 24.56,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2456-060.webp",
+        "x": 404,
+        "y": 207,
+        "w": 614,
+        "h": 339
+      },
+      {
+        "angle": 24.56,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2456-100.webp",
+        "x": 403,
+        "y": 207,
+        "w": 615,
+        "h": 344
+      },
+      {
+        "angle": 24.56,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2456-180.webp",
+        "x": 375,
+        "y": 207,
+        "w": 643,
+        "h": 356
+      },
+      {
+        "angle": 25.93,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2593-060.webp",
+        "x": 401,
+        "y": 207,
+        "w": 617,
+        "h": 334
+      },
+      {
+        "angle": 25.93,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2593-100.webp",
+        "x": 400,
+        "y": 207,
+        "w": 618,
+        "h": 339
+      },
+      {
+        "angle": 25.93,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2593-180.webp",
+        "x": 398,
+        "y": 207,
+        "w": 620,
+        "h": 351
+      },
+      {
+        "angle": 27.29,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2729-060.webp",
+        "x": 398,
+        "y": 207,
+        "w": 619,
+        "h": 328
+      },
+      {
+        "angle": 27.29,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2729-100.webp",
+        "x": 396,
+        "y": 207,
+        "w": 621,
+        "h": 335
+      },
+      {
+        "angle": 27.29,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2729-180.webp",
+        "x": 394,
+        "y": 207,
+        "w": 624,
+        "h": 344
+      },
+      {
+        "angle": 28.66,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/2866-060.webp",
+        "x": 395,
+        "y": 207,
+        "w": 622,
+        "h": 324
+      },
+      {
+        "angle": 28.66,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/2866-100.webp",
+        "x": 393,
+        "y": 207,
+        "w": 624,
+        "h": 330
+      },
+      {
+        "angle": 28.66,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/2866-180.webp",
+        "x": 391,
+        "y": 207,
+        "w": 626,
+        "h": 340
+      },
+      {
+        "angle": 30.02,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3002-002.webp",
+        "x": 395,
+        "y": 207,
+        "w": 621,
+        "h": 311
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3002-010.webp",
+        "x": 394,
+        "y": 207,
+        "w": 622,
+        "h": 312
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3002-020.webp",
+        "x": 394,
+        "y": 207,
+        "w": 623,
+        "h": 313
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3002-030.webp",
+        "x": 393,
+        "y": 207,
+        "w": 623,
+        "h": 315
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3002-040.webp",
+        "x": 393,
+        "y": 207,
+        "w": 623,
+        "h": 317
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3002-050.webp",
+        "x": 393,
+        "y": 207,
+        "w": 623,
+        "h": 318
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3002-060.webp",
+        "x": 393,
+        "y": 207,
+        "w": 623,
+        "h": 319
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 7,
+        "file": "../shared/arm/3002-070.webp",
+        "x": 393,
+        "y": 207,
+        "w": 623,
+        "h": 320
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 8,
+        "file": "../shared/arm/3002-080.webp",
+        "x": 392,
+        "y": 207,
+        "w": 624,
+        "h": 321
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 9,
+        "file": "../shared/arm/3002-090.webp",
+        "x": 392,
+        "y": 207,
+        "w": 624,
+        "h": 323
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 10,
+        "file": "../shared/arm/3002-100.webp",
+        "x": 391,
+        "y": 207,
+        "w": 625,
+        "h": 324
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 11,
+        "file": "../shared/arm/3002-110.webp",
+        "x": 391,
+        "y": 207,
+        "w": 625,
+        "h": 325
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 12,
+        "file": "../shared/arm/3002-120.webp",
+        "x": 391,
+        "y": 207,
+        "w": 625,
+        "h": 327
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 13,
+        "file": "../shared/arm/3002-130.webp",
+        "x": 390,
+        "y": 207,
+        "w": 626,
+        "h": 328
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 14,
+        "file": "../shared/arm/3002-140.webp",
+        "x": 390,
+        "y": 207,
+        "w": 626,
+        "h": 330
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 15,
+        "file": "../shared/arm/3002-150.webp",
+        "x": 389,
+        "y": 207,
+        "w": 627,
+        "h": 331
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 16,
+        "file": "../shared/arm/3002-160.webp",
+        "x": 389,
+        "y": 207,
+        "w": 627,
+        "h": 333
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 17,
+        "file": "../shared/arm/3002-170.webp",
+        "x": 389,
+        "y": 207,
+        "w": 627,
+        "h": 335
+      },
+      {
+        "angle": 30.02,
+        "lift": 1,
+        "liftMm": 18,
+        "file": "../shared/arm/3002-180.webp",
+        "x": 389,
+        "y": 207,
+        "w": 627,
+        "h": 335
+      },
+      {
+        "angle": 31.38,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3138-002.webp",
+        "x": 392,
+        "y": 207,
+        "w": 624,
+        "h": 306
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3138-010.webp",
+        "x": 392,
+        "y": 207,
+        "w": 624,
+        "h": 307
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3138-020.webp",
+        "x": 391,
+        "y": 207,
+        "w": 625,
+        "h": 309
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3138-030.webp",
+        "x": 391,
+        "y": 207,
+        "w": 625,
+        "h": 310
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3138-040.webp",
+        "x": 390,
+        "y": 207,
+        "w": 626,
+        "h": 311
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3138-050.webp",
+        "x": 390,
+        "y": 207,
+        "w": 626,
+        "h": 313
+      },
+      {
+        "angle": 31.38,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3138-060.webp",
+        "x": 389,
+        "y": 207,
+        "w": 627,
+        "h": 314
+      },
+      {
+        "angle": 32.74,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3274-002.webp",
+        "x": 388,
+        "y": 207,
+        "w": 627,
+        "h": 300
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3274-010.webp",
+        "x": 388,
+        "y": 207,
+        "w": 627,
+        "h": 302
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3274-020.webp",
+        "x": 389,
+        "y": 207,
+        "w": 626,
+        "h": 303
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3274-030.webp",
+        "x": 389,
+        "y": 207,
+        "w": 626,
+        "h": 304
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3274-040.webp",
+        "x": 389,
+        "y": 207,
+        "w": 626,
+        "h": 305
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3274-050.webp",
+        "x": 389,
+        "y": 207,
+        "w": 626,
+        "h": 306
+      },
+      {
+        "angle": 32.74,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3274-060.webp",
+        "x": 388,
+        "y": 207,
+        "w": 627,
+        "h": 307
+      },
+      {
+        "angle": 34.09,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3409-002.webp",
+        "x": 362,
+        "y": 207,
+        "w": 652,
+        "h": 292
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3409-010.webp",
+        "x": 362,
+        "y": 207,
+        "w": 652,
+        "h": 294
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3409-020.webp",
+        "x": 362,
+        "y": 207,
+        "w": 652,
+        "h": 295
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3409-030.webp",
+        "x": 386,
+        "y": 207,
+        "w": 628,
+        "h": 297
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3409-040.webp",
+        "x": 388,
+        "y": 207,
+        "w": 626,
+        "h": 297
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3409-050.webp",
+        "x": 387,
+        "y": 207,
+        "w": 627,
+        "h": 298
+      },
+      {
+        "angle": 34.09,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3409-060.webp",
+        "x": 387,
+        "y": 207,
+        "w": 627,
+        "h": 300
+      },
+      {
+        "angle": 35.45,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3545-002.webp",
+        "x": 343,
+        "y": 207,
+        "w": 671,
+        "h": 286
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3545-010.webp",
+        "x": 336,
+        "y": 207,
+        "w": 678,
+        "h": 288
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3545-020.webp",
+        "x": 336,
+        "y": 207,
+        "w": 678,
+        "h": 288
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3545-030.webp",
+        "x": 335,
+        "y": 207,
+        "w": 679,
+        "h": 290
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3545-040.webp",
+        "x": 335,
+        "y": 207,
+        "w": 679,
+        "h": 291
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3545-050.webp",
+        "x": 336,
+        "y": 207,
+        "w": 678,
+        "h": 293
+      },
+      {
+        "angle": 35.45,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3545-060.webp",
+        "x": 336,
+        "y": 207,
+        "w": 678,
+        "h": 293
+      },
+      {
+        "angle": 36.81,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3681-002.webp",
+        "x": 270,
+        "y": 207,
+        "w": 745,
+        "h": 285
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3681-010.webp",
+        "x": 270,
+        "y": 207,
+        "w": 745,
+        "h": 285
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3681-020.webp",
+        "x": 270,
+        "y": 207,
+        "w": 745,
+        "h": 285
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3681-030.webp",
+        "x": 269,
+        "y": 207,
+        "w": 746,
+        "h": 285
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3681-040.webp",
+        "x": 270,
+        "y": 207,
+        "w": 745,
+        "h": 285
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3681-050.webp",
+        "x": 270,
+        "y": 207,
+        "w": 745,
+        "h": 286
+      },
+      {
+        "angle": 36.81,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3681-060.webp",
+        "x": 274,
+        "y": 207,
+        "w": 741,
+        "h": 287
+      },
+      {
+        "angle": 38.16,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3816-002.webp",
+        "x": 259,
+        "y": 207,
+        "w": 756,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3816-010.webp",
+        "x": 259,
+        "y": 207,
+        "w": 756,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3816-020.webp",
+        "x": 258,
+        "y": 207,
+        "w": 757,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3816-030.webp",
+        "x": 259,
+        "y": 207,
+        "w": 756,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3816-040.webp",
+        "x": 258,
+        "y": 207,
+        "w": 757,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3816-050.webp",
+        "x": 257,
+        "y": 207,
+        "w": 758,
+        "h": 285
+      },
+      {
+        "angle": 38.16,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3816-060.webp",
+        "x": 258,
+        "y": 207,
+        "w": 757,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/3952-002.webp",
+        "x": 252,
+        "y": 207,
+        "w": 764,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/3952-010.webp",
+        "x": 253,
+        "y": 207,
+        "w": 763,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/3952-020.webp",
+        "x": 252,
+        "y": 207,
+        "w": 764,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/3952-030.webp",
+        "x": 251,
+        "y": 207,
+        "w": 765,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/3952-040.webp",
+        "x": 251,
+        "y": 207,
+        "w": 765,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/3952-050.webp",
+        "x": 250,
+        "y": 207,
+        "w": 766,
+        "h": 285
+      },
+      {
+        "angle": 39.52,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/3952-060.webp",
+        "x": 250,
+        "y": 207,
+        "w": 766,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4087-002.webp",
+        "x": 249,
+        "y": 207,
+        "w": 767,
+        "h": 286
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4087-010.webp",
+        "x": 248,
+        "y": 207,
+        "w": 768,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4087-020.webp",
+        "x": 247,
+        "y": 207,
+        "w": 769,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4087-030.webp",
+        "x": 246,
+        "y": 207,
+        "w": 770,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4087-040.webp",
+        "x": 246,
+        "y": 207,
+        "w": 770,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4087-050.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 285
+      },
+      {
+        "angle": 40.87,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4087-060.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4223-002.webp",
+        "x": 246,
+        "y": 207,
+        "w": 770,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4223-010.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 286
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4223-020.webp",
+        "x": 244,
+        "y": 207,
+        "w": 772,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4223-030.webp",
+        "x": 243,
+        "y": 207,
+        "w": 773,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4223-040.webp",
+        "x": 242,
+        "y": 207,
+        "w": 774,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4223-050.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 42.23,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4223-060.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4359-002.webp",
+        "x": 244,
+        "y": 207,
+        "w": 772,
+        "h": 286
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4359-010.webp",
+        "x": 242,
+        "y": 207,
+        "w": 774,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4359-020.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4359-030.webp",
+        "x": 240,
+        "y": 207,
+        "w": 776,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4359-040.webp",
+        "x": 239,
+        "y": 207,
+        "w": 777,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4359-050.webp",
+        "x": 238,
+        "y": 207,
+        "w": 778,
+        "h": 285
+      },
+      {
+        "angle": 43.59,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4359-060.webp",
+        "x": 237,
+        "y": 207,
+        "w": 779,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4494-002.webp",
+        "x": 242,
+        "y": 207,
+        "w": 774,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4494-010.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4494-020.webp",
+        "x": 240,
+        "y": 207,
+        "w": 776,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4494-030.webp",
+        "x": 238,
+        "y": 207,
+        "w": 778,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4494-040.webp",
+        "x": 236,
+        "y": 207,
+        "w": 780,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4494-050.webp",
+        "x": 236,
+        "y": 207,
+        "w": 780,
+        "h": 285
+      },
+      {
+        "angle": 44.94,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4494-060.webp",
+        "x": 235,
+        "y": 207,
+        "w": 781,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4630-002.webp",
+        "x": 244,
+        "y": 207,
+        "w": 772,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4630-010.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4630-020.webp",
+        "x": 240,
+        "y": 207,
+        "w": 776,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4630-030.webp",
+        "x": 239,
+        "y": 207,
+        "w": 777,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4630-040.webp",
+        "x": 237,
+        "y": 207,
+        "w": 779,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4630-050.webp",
+        "x": 236,
+        "y": 207,
+        "w": 780,
+        "h": 285
+      },
+      {
+        "angle": 46.3,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4630-060.webp",
+        "x": 235,
+        "y": 207,
+        "w": 781,
+        "h": 285
+      },
+      {
+        "angle": 47.66,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4766-002.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 286
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4766-010.webp",
+        "x": 246,
+        "y": 207,
+        "w": 770,
+        "h": 286
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4766-020.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 285
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4766-030.webp",
+        "x": 243,
+        "y": 207,
+        "w": 773,
+        "h": 285
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4766-040.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4766-050.webp",
+        "x": 241,
+        "y": 207,
+        "w": 775,
+        "h": 285
+      },
+      {
+        "angle": 47.66,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4766-060.webp",
+        "x": 239,
+        "y": 207,
+        "w": 777,
+        "h": 285
+      },
+      {
+        "angle": 49.01,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/4901-002.webp",
+        "x": 255,
+        "y": 207,
+        "w": 761,
+        "h": 286
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/4901-010.webp",
+        "x": 254,
+        "y": 207,
+        "w": 762,
+        "h": 286
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/4901-020.webp",
+        "x": 251,
+        "y": 207,
+        "w": 765,
+        "h": 286
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/4901-030.webp",
+        "x": 251,
+        "y": 207,
+        "w": 765,
+        "h": 285
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/4901-040.webp",
+        "x": 248,
+        "y": 207,
+        "w": 768,
+        "h": 285
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/4901-050.webp",
+        "x": 247,
+        "y": 207,
+        "w": 769,
+        "h": 285
+      },
+      {
+        "angle": 49.01,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/4901-060.webp",
+        "x": 245,
+        "y": 207,
+        "w": 771,
+        "h": 285
+      },
+      {
+        "angle": 50.37,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/5037-002.webp",
+        "x": 265,
+        "y": 207,
+        "w": 751,
+        "h": 286
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/5037-010.webp",
+        "x": 263,
+        "y": 207,
+        "w": 753,
+        "h": 286
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/5037-020.webp",
+        "x": 260,
+        "y": 207,
+        "w": 756,
+        "h": 286
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/5037-030.webp",
+        "x": 260,
+        "y": 207,
+        "w": 756,
+        "h": 286
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/5037-040.webp",
+        "x": 256,
+        "y": 207,
+        "w": 760,
+        "h": 286
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/5037-050.webp",
+        "x": 254,
+        "y": 207,
+        "w": 762,
+        "h": 285
+      },
+      {
+        "angle": 50.37,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/5037-060.webp",
+        "x": 250,
+        "y": 207,
+        "w": 766,
+        "h": 285
+      },
+      {
+        "angle": 51.73,
+        "lift": 0,
+        "liftMm": 0.2,
+        "file": "../shared/arm/5173-002.webp",
+        "x": 273,
+        "y": 207,
+        "w": 742,
+        "h": 286
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 1,
+        "file": "../shared/arm/5173-010.webp",
+        "x": 271,
+        "y": 207,
+        "w": 744,
+        "h": 286
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 2,
+        "file": "../shared/arm/5173-020.webp",
+        "x": 268,
+        "y": 207,
+        "w": 747,
+        "h": 286
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 3,
+        "file": "../shared/arm/5173-030.webp",
+        "x": 266,
+        "y": 207,
+        "w": 749,
+        "h": 286
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 4,
+        "file": "../shared/arm/5173-040.webp",
+        "x": 263,
+        "y": 207,
+        "w": 752,
+        "h": 286
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 5,
+        "file": "../shared/arm/5173-050.webp",
+        "x": 261,
+        "y": 207,
+        "w": 754,
+        "h": 285
+      },
+      {
+        "angle": 51.73,
+        "lift": 1,
+        "liftMm": 6,
+        "file": "../shared/arm/5173-060.webp",
+        "x": 257,
+        "y": 207,
+        "w": 758,
+        "h": 285
+      }
+    ]
+  },
+  "render": {
+    "blender": "5.3 Cycles Metal, AgX Punchy, transparent film",
+    "scene": "round-4 deck (tools/assets/deck.py), camera, lights and materials of the baked Quiet frames",
+    "artboardOrigin": [
+      840,
+      1540
+    ],
+    "artboardScale": 2,
+    "renderScale": 3,
+    "pxPerMetre2x": 3611.2649
+  }
+}
