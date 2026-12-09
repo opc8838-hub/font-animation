@@ -1,4 +1,4 @@
-import './cellmotion-player.js?v=single';
+import './cellmotion-player.js?v=audio-priority';
 import { bindVinylLanguage, t } from './locale.js';
 
 const decks = [...document.querySelectorAll('cellmotion-vinyl-deck')];
@@ -58,6 +58,7 @@ function applyView(moveFocus = false) {
     const deck = card.querySelector('cellmotion-vinyl-deck');
     deck.toggleAttribute('data-inspect', !activeFinish);
     deck.refreshLanguage();
+    if (!card.hidden) deck.loadArm();
   }
 
   if (activeFinish && previous !== activeFinish) {

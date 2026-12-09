@@ -1,6 +1,8 @@
 import { VinylDeck } from './vinyl-deck.js';
 import { t } from './locale.js';
 
+const demoAudio = new URL('./media/low-tide.mp3', import.meta.url).href;
+
 // Keep the upstream sprite renderer and audio state machine. CellMotion owns the
 // player display and gives the needle a physical parking position on pause.
 class CellMotionVinylDeck extends VinylDeck {
@@ -23,6 +25,57 @@ class CellMotionVinylDeck extends VinylDeck {
 
   pressTransport() {
     this.userToggle();
+  }
+
+  async resolve(track) {
+    const src = track.src && new URL(track.src, document.baseURI).href;
+    if (track.spotify || src !== demoAudio) return super.resolve(track);
+
+    // The bundled track ships with these ID3 values. Avoid fetching its tags
+    // separately for every material before the player can start.
+    return {
+      kind: 'audio',
+      src,
+      title: track.title || 'Low Tide',
+      artist: track.artist || 'vinyl-deck',
+      album: track.album || 'Demo Tapes',
+      cover: track.cover && new URL(track.cover, document.baseURI).href
+    };
+  }
+
+  audioPl() {
+    if (this.audio) return this.audio;
+    const player = super.audioPl();
+    player.a.preload = 'none';
+    return player;
+  }
+
+  async loadArm() {
+    if (this.armLoading || !this.armQ.length) return;
+
+    // Initial poses are already requested by the renderer. Keep the other
+    // frames from occupying the connections needed by the cover and audio.
+    const card = this.closest('.vinyl-material');
+    this.armLoading = true;
+    try {
+      while (this.isConnected && !card?.hidden && this.armQ.length) {
+        const frames = this.armQ.splice(0, 3);
+        await Promise.all(frames.map(({ img, src }) => new Promise(resolve => {
+          const settled = () => {
+            img.removeEventListener('load', settled);
+            img.removeEventListener('error', settled);
+            resolve();
+          };
+          img.addEventListener('load', settled);
+          img.addEventListener('error', settled);
+          img.fetchPriority = 'low';
+          img.srcset = `${src} 1x, ${src.replace(/\.webp$/, '@2x.webp')} 2x`;
+          img.src = src;
+        })));
+      }
+    } finally {
+      this.armLoading = false;
+    }
   }
 
   rebuildHints() {
