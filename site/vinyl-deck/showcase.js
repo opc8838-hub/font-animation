@@ -143,7 +143,7 @@ function attachTransport(deck) {
 
     play.dataset.action = deck.cueing ? 'cancel' : running ? 'pause' : 'play';
     play.setAttribute('aria-label', t(deck.cueing ? 'cancel' : running ? 'pause' : deck.state === 'paused' ? 'resume' : 'play'));
-    play.disabled = transitioning;
+    play.disabled = transitioning || !deck.nowPlaying;
     eject.disabled = transitioning || !['loading', 'playing', 'paused'].includes(deck.state);
     track.textContent = deck.nowPlaying?.title || deck.getAttribute('title') || t('untitled');
     elapsed.textContent = clock;
