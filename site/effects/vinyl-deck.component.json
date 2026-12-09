@@ -1,0 +1,129 @@
+{
+  "effect": {
+    "id": "vinyl-deck",
+    "name": {
+      "zh": "黑胶唱机",
+      "en": "Vinyl Deck"
+    },
+    "version": "1.0.0",
+    "category": "graphic"
+  },
+  "adoptionLevel": "Described",
+  "runtime": {
+    "kind": "standalone-page",
+    "entry": "vinyl-deck.html",
+    "renderer": "web-component-css",
+    "component": "vinyl-deck/cellmotion-player.js",
+    "interactive": "vinyl-deck.html",
+    "fallback": "vinyl-deck/card.mp4",
+    "guide": "vinyl-deck/for-ai.html"
+  },
+  "capabilities": {
+    "editableText": false,
+    "timeline": false,
+    "exports": [],
+    "preview": true,
+    "responsiveCanvas": true,
+    "customAudio": true,
+    "customCover": true,
+    "language": [
+      "zh",
+      "en"
+    ]
+  },
+  "behavior": {
+    "summary": {
+      "zh": "三种材质共用唱臂和投影，支持悬停、放碟、暂停收碟、原进度续播和退碟。",
+      "en": "Three finishes share the tonearm and projection. Supports hover, record drop, pause with the platter cleared, resume from the saved groove, and eject."
+    },
+    "phases": [
+      {
+        "id": "record-drop",
+        "name": {
+          "zh": "放碟",
+          "en": "Record drop"
+        },
+        "start": 0.12,
+        "end": 0.7,
+        "unit": "s",
+        "colorToken": "phase.violet"
+      },
+      {
+        "id": "spin-up",
+        "name": {
+          "zh": "加速",
+          "en": "Spin-up"
+        },
+        "start": 0.6,
+        "end": 1.6,
+        "unit": "s",
+        "colorToken": "phase.blue"
+      },
+      {
+        "id": "stylus-down",
+        "name": {
+          "zh": "落针",
+          "en": "Stylus down"
+        },
+        "start": 0.95,
+        "end": 1.65,
+        "unit": "s",
+        "colorToken": "phase.mint"
+      }
+    ]
+  },
+  "inputs": {
+    "description": {
+      "zh": "更换音轨和封面。以 assets 路径选择材质，presentation 切换唱片弹卡。",
+      "en": "Replace audio and artwork. Pick a finish with assets, and use presentation for the optional now-playing card."
+    }
+  },
+  "parameters": [
+    {
+      "key": "assets",
+      "type": "string",
+      "values": [
+        "graphite",
+        "acrylic",
+        "walnut"
+      ],
+      "name": {
+        "zh": "机身素材目录",
+        "en": "Finish assets directory"
+      }
+    },
+    {
+      "key": "src",
+      "type": "string",
+      "name": {
+        "zh": "音轨地址",
+        "en": "Audio URL"
+      }
+    },
+    {
+      "key": "cover",
+      "type": "string",
+      "name": {
+        "zh": "盘标地址",
+        "en": "Label artwork URL"
+      }
+    },
+    {
+      "key": "presentation",
+      "type": "string",
+      "values": [
+        "card"
+      ],
+      "name": {
+        "zh": "唱片弹卡",
+        "en": "Now-playing card"
+      }
+    }
+  ],
+  "source": "vinyl-deck/ASSETS.md",
+  "credit": {
+    "zh": "基于 Sasha 的 vinyl-deck（MIT），由 CellMotion 增加材质与交互。",
+    "en": "Based on Sasha’s vinyl-deck (MIT), with added finishes and playback controls by CellMotion.",
+    "url": "https://github.com/madebyalexander/vinyl-deck"
+  }
+}

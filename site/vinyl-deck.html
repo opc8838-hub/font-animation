@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="在 CellMotion 比较三款黑胶唱机，或放大单独一款播放。">
+  <title>黑胶唱机 · CellMotion</title>
+  <link rel="icon" href="assets/cellmotion/logo-web.webp">
+  <link rel="stylesheet" href="cellmotion.css">
+  <link rel="stylesheet" href="cellmotion-hero.css">
+  <link rel="stylesheet" href="cellmotion-type.css">
+  <link rel="stylesheet" href="cellmotion-layout.css">
+  <link rel="stylesheet" href="site-preferences.css">
+  <link rel="stylesheet" href="vinyl-deck/showcase.css?v=single">
+  <script defer src="site-preferences.js"></script>
+  <script type="module" src="vinyl-deck/showcase.js?v=single"></script>
+</head>
+<body class="vinyl-showcase" data-vinyl-page="player" data-no-translate>
+  <a class="skip-link" href="#main" data-vinyl-text="skip">跳到内容</a>
+  <header class="header wrap">
+    <a class="brand original-brand" href="./" aria-label="CellMotion"><img class="logo-source" src="assets/cellmotion/logo-web.webp" alt="CellMotion"></a>
+    <nav aria-label="CellMotion"><a href="cellmotion-components.html" data-vinyl-text="library">组件库</a><a href="./" data-vinyl-text="home">首页</a></nav>
+    <div class="header-actions"></div>
+  </header>
+
+  <main id="main" class="vinyl-main">
+    <div class="vinyl-intro">
+      <div>
+        <a class="vinyl-overview-link" href="vinyl-deck.html" hidden><span aria-hidden="true">←</span><span data-vinyl-text="backToDecks">返回三款唱机</span></a>
+        <h1 tabindex="-1" data-vinyl-text="vinyl">黑胶唱机</h1>
+        <p data-vinyl-text="subtitle">点击机身放大查看，也可用下方按钮直接试听。</p>
+      </div>
+      <div class="vinyl-display-actions">
+        <button type="button" class="vinyl-switch" id="vinyl-card-toggle" aria-pressed="false" data-vinyl-label="cardTip">
+          <span class="vinyl-switch-indicator" aria-hidden="true"></span>
+          <span data-vinyl-text="card">唱片弹卡</span>
+        </button>
+        <a class="vinyl-ai-link" href="vinyl-deck/for-ai.html">For AI <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="vinyl-materials">
+      <section class="vinyl-material" data-finish="graphite" aria-labelledby="graphite-title">
+        <div class="vinyl-stage">
+          <a class="vinyl-zoom" href="vinyl-deck.html?finish=graphite" aria-label="放大查看"><span aria-hidden="true">↗</span></a>
+          <cellmotion-vinyl-deck corner="inline" size="340" assets="vinyl-deck/assets/graphite/"
+            src="vinyl-deck/media/low-tide.mp3" cover="vinyl-deck/media/cellmotion-label.webp"
+            title="Low Tide" shadow="off" volume="25"></cellmotion-vinyl-deck>
+        </div>
+        <div class="vinyl-transport" role="group" aria-labelledby="graphite-title">
+          <button class="vinyl-play" type="button" aria-label="播放" data-action="play"></button>
+          <div class="vinyl-track-info">
+            <h2 id="graphite-title" data-vinyl-text="graphite">石墨黑</h2>
+            <p class="vinyl-track" translate="no">Low Tide</p>
+          </div>
+          <div class="vinyl-playhead">
+            <time datetime="PT0S">0:00</time>
+            <progress max="1" value="0" aria-label="播放进度" data-vinyl-label="progress"></progress>
+          </div>
+          <button class="vinyl-eject" type="button" disabled data-vinyl-text="eject">退碟</button>
+        </div>
+      </section>
+      <section class="vinyl-material" data-finish="acrylic" aria-labelledby="acrylic-title">
+        <div class="vinyl-stage">
+          <a class="vinyl-zoom" href="vinyl-deck.html?finish=acrylic" aria-label="放大查看"><span aria-hidden="true">↗</span></a>
+          <cellmotion-vinyl-deck corner="inline" size="340" assets="vinyl-deck/assets/acrylic/"
+            src="vinyl-deck/media/low-tide.mp3" cover="vinyl-deck/media/cellmotion-label.webp"
+            title="Low Tide" shadow="off" volume="25"></cellmotion-vinyl-deck>
+        </div>
+        <div class="vinyl-transport" role="group" aria-labelledby="acrylic-title">
+          <button class="vinyl-play" type="button" aria-label="播放" data-action="play"></button>
+          <div class="vinyl-track-info">
+            <h2 id="acrylic-title" data-vinyl-text="acrylic">透明亚克力</h2>
+            <p class="vinyl-track" translate="no">Low Tide</p>
+          </div>
+          <div class="vinyl-playhead">
+            <time datetime="PT0S">0:00</time>
+            <progress max="1" value="0" aria-label="播放进度" data-vinyl-label="progress"></progress>
+          </div>
+          <button class="vinyl-eject" type="button" disabled data-vinyl-text="eject">退碟</button>
+        </div>
+      </section>
+      <section class="vinyl-material" data-finish="walnut" aria-labelledby="walnut-title">
+        <div class="vinyl-stage">
+          <a class="vinyl-zoom" href="vinyl-deck.html?finish=walnut" aria-label="放大查看"><span aria-hidden="true">↗</span></a>
+          <cellmotion-vinyl-deck corner="inline" size="340" assets="vinyl-deck/assets/walnut/"
+            src="vinyl-deck/media/low-tide.mp3" cover="vinyl-deck/media/cellmotion-label.webp"
+            title="Low Tide" shadow="off" volume="25"></cellmotion-vinyl-deck>
+        </div>
+        <div class="vinyl-transport" role="group" aria-labelledby="walnut-title">
+          <button class="vinyl-play" type="button" aria-label="播放" data-action="play"></button>
+          <div class="vinyl-track-info">
+            <h2 id="walnut-title" data-vinyl-text="walnut">胡桃木</h2>
+            <p class="vinyl-track" translate="no">Low Tide</p>
+          </div>
+          <div class="vinyl-playhead">
+            <time datetime="PT0S">0:00</time>
+            <progress max="1" value="0" aria-label="播放进度" data-vinyl-label="progress"></progress>
+          </div>
+          <button class="vinyl-eject" type="button" disabled data-vinyl-text="eject">退碟</button>
+        </div>
+      </section>
+    </div>
+    <div class="vinyl-controls" data-vinyl-label="controls" aria-label="唱片内容">
+      <label class="vinyl-upload"><span data-vinyl-text="audio">更换音轨</span><input id="vinyl-audio" type="file" accept="audio/*"></label>
+      <label class="vinyl-upload"><span data-vinyl-text="cover">更换封面</span><input id="vinyl-cover" type="file" accept="image/*"></label>
+      <p class="vinyl-status" role="status"></p>
+    </div>
+    <footer class="vinyl-credits">
+      <a href="https://github.com/madebyalexander/vinyl-deck">vinyl-deck by Sasha</a>
+      <span>·</span>
+      <a href="vinyl-deck/LICENSE.txt" data-vinyl-text="licence">MIT 许可证</a>
+    </footer>
+  </main>
+</body>
+</html>
