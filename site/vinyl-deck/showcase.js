@@ -1,4 +1,4 @@
-import './cellmotion-player.js?v=single';
+import './cellmotion-player.js?v=audio-priority';
 import { bindVinylLanguage, t } from './locale.js';
 
 const decks = [...document.querySelectorAll('cellmotion-vinyl-deck')];
@@ -58,6 +58,7 @@ function applyView(moveFocus = false) {
     const deck = card.querySelector('cellmotion-vinyl-deck');
     deck.toggleAttribute('data-inspect', !activeFinish);
     deck.refreshLanguage();
+    if (!card.hidden) deck.loadArm();
   }
 
   if (activeFinish && previous !== activeFinish) {
@@ -142,7 +143,7 @@ function attachTransport(deck) {
 
     play.dataset.action = deck.cueing ? 'cancel' : running ? 'pause' : 'play';
     play.setAttribute('aria-label', t(deck.cueing ? 'cancel' : running ? 'pause' : deck.state === 'paused' ? 'resume' : 'play'));
-    play.disabled = transitioning;
+    play.disabled = transitioning || !deck.nowPlaying;
     eject.disabled = transitioning || !['loading', 'playing', 'paused'].includes(deck.state);
     track.textContent = deck.nowPlaying?.title || deck.getAttribute('title') || t('untitled');
     elapsed.textContent = clock;
