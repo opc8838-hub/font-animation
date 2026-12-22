@@ -1,5 +1,6 @@
-const VERSION='cellmotion-v1', STATIC=VERSION+'-static', PAGES=VERSION+'-pages';
-const LIMIT=180;
+const VERSION='cellmotion-v2', STATIC=VERSION+'-static', PAGES=VERSION+'-pages';
+const LIMIT=200;
+const SMALL_MP4=/(?:-card|\/card|letterpulse-1920x1080|hero-(?:web|mobile)|\/cases\/case-\d)\.mp4$/i;
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   for(const key of await caches.keys())if(key.startsWith('cellmotion-')&&!key.startsWith(VERSION+'-'))await caches.delete(key);
@@ -12,10 +13,13 @@ async function navigate(request){
   const cache=await caches.open(PAGES);
   try{const response=await fetch(request);await save(cache,request,response);return response;}catch(error){return await cache.match(request)||Response.error();}
 }
-async function staticAsset(request){
+async function staticAsset(request,{revalidate=false}={}){
   const cache=await caches.open(STATIC),range=request.headers.get('range');
   const key=new Request(request.url,{credentials:request.credentials});
   let response=await cache.match(key);
+  if(response&&revalidate){
+    fetch(key).then(fresh=>save(cache,key,fresh)).catch(()=>{});
+  }
   if(!response){response=await fetch(range?key:request);await save(cache,key,response);}
   if(range&&response.status===200){
     const bytes=await response.arrayBuffer(),match=/^bytes=(\d+)-(\d*)$/.exec(range);
@@ -30,5 +34,6 @@ self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==location.origin||url.searchParams.has('nosw'))return;
   if(request.mode==='navigate')event.respondWith(navigate(request));
-  else if(/\.(mp4|webp|woff2|svg|css|js|json)$/i.test(url.pathname))event.respondWith(staticAsset(request));
+  else if(SMALL_MP4.test(url.pathname)||/\.(webp|woff2|svg)$/i.test(url.pathname))event.respondWith(staticAsset(request));
+  else if(/\.(css|js|json)$/i.test(url.pathname))event.respondWith(staticAsset(request,{revalidate:!url.searchParams.has('v')}));
 });
