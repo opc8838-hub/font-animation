@@ -154,7 +154,9 @@ function initFeatured() {
 }
 
 const activePreviews = new Set();
+const loadingPreviews = new Set();
 const previewLimit=()=>navigator.connection?.saveData?4:innerWidth<=760?8:18;
+const loadLimit=()=>navigator.connection?.saveData?2:innerWidth<=760?2:4;
 function trimPreviews(){
   const loaded=[...document.querySelectorAll('.catalog-preview video[src],.recent-preview video[src],.ribbon-card video[src]')];
   const budget=innerWidth<=760?14:28;
@@ -166,7 +168,12 @@ function refillPreviews() {
   if (document.hidden || reduced.matches) return;
   for (const preview of document.querySelectorAll('.catalog-preview[data-visible="true"],.recent-preview[data-visible="true"]')) {
     if (activePreviews.size >= previewLimit()) break;
-    if (!activePreviews.has(preview) && preview.dataset.userPaused !== 'true' && Number(preview.dataset.previewRetries||0)<3) startCard(preview);
+    if (activePreviews.has(preview) || preview.dataset.userPaused === 'true' || Number(preview.dataset.previewRetries||0)>=3) continue;
+    const video=preview.querySelector('video');
+    if(!video)continue;
+    const needsLoad=video.readyState<2;
+    if(needsLoad && loadingPreviews.size>=loadLimit())continue;
+    startCard(preview);
   }
 }
 function syncCard(preview,playing) {
@@ -177,6 +184,7 @@ function syncCard(preview,playing) {
 function stopCard(preview,{remember=false}={}) {
   if(!preview)return;
   activePreviews.delete(preview);
+  loadingPreviews.delete(preview);
   preview.dataset.playRequest=String(Number(preview.dataset.playRequest||0)+1);
   if(remember)preview.dataset.userPaused='true';
   preview.querySelector('video')?.pause();syncCard(preview,false);
@@ -190,9 +198,14 @@ async function startCard(preview,{manual=false}={}) {
   if(!manual&&!activePreviews.has(preview)&&activePreviews.size>=previewLimit())return;
   if(!manual&&(reduced.matches||preview.dataset.userPaused==='true'||preview.dataset.visible!=='true'||document.hidden))return;
   activePreviews.add(preview);
+  const needsLoad=video.readyState<2;
+  let releaseTimer=0;
+  const releaseLoad=()=>{if(releaseTimer){clearTimeout(releaseTimer);releaseTimer=0;}if(loadingPreviews.delete(preview))refillPreviews();};
+  if(needsLoad){loadingPreviews.add(preview);releaseTimer=setTimeout(releaseLoad,4000);}
   const request=String(Number(preview.dataset.playRequest||0)+1);preview.dataset.playRequest=request;
   if(!video.getAttribute('src'))video.src=mediaURL(video.dataset.src);
   const success=await play(video);
+  releaseLoad();
   if(preview.dataset.playRequest!==request||(!manual&&preview.dataset.visible!=='true')){video.pause();return;}
   if(success){syncCard(preview,true);trimPreviews();}else{preview.dataset.previewRetries=String(Number(preview.dataset.previewRetries||0)+1);stopCard(preview);if(Number(preview.dataset.previewRetries)<3){video.load();setTimeout(refillPreviews,500);}}
 }

@@ -1,4 +1,4 @@
-const VERSION='cellmotion-v2', STATIC=VERSION+'-static', PAGES=VERSION+'-pages';
+const VERSION='cellmotion-v3', STATIC=VERSION+'-static', PAGES=VERSION+'-pages';
 const LIMIT=200;
 const SMALL_MP4=/(?:-card|\/card|letterpulse-1920x1080|hero-(?:web|mobile)|\/cases\/case-\d)\.mp4$/i;
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));

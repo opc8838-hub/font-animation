@@ -35,7 +35,7 @@ for (const file of await files(siteRoot)) {
     .replace(/src=(["'])[^"']*h264-mp4-encoder\.web\.js(?:\?[^"']*)?\1/g, `src="${lazy}"`)
     .replace(/assets\/cellmotion\/logo-original-transparent\.png(?:\?[^"'\s<>]*)?/g, 'assets/cellmotion/logo-web.webp?v=20261028-ready1')
     .replace(/assets\/cellmotion\/logo-dark-original\.png(?:\?[^"'\s<>]*)?/g, 'assets/cellmotion/logo-dark-web.webp?v=20261028-ready1')
-    .replace(/(cellmotion|site-preferences)\.js(?:\?[^"'\s<>]*)?/g, '$1.js?v=20261208-perf1')
+    .replace(/(cellmotion|site-preferences)\.js(?:\?[^"'\s<>]*)?/g, '$1.js?v=20261222-perf2')
     .replace(/shared-fonts\.css(?:\?[^"'\s<>]*)?/g, source => source.includes('?') ? source : 'shared-fonts.css?v=20261208-perf1')
     .replace(/shared-font-library\.js(?:\?[^"'\s<>]*)?/g, 'shared-font-library.js?v=20261108-papyrus-release1')
     .replace(/href=(["'])([^"'<>\s]+\.css)(\?[^"']*)?\1/g, (tag, quote, css, revision) => `href="${css}${revision || '?v=20261028-ready1'}"`);
