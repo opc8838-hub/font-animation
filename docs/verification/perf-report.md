@@ -5,7 +5,7 @@
 | Metric | Before | After |
 |---|---:|---:|
 | Ready previews | 47/65 | 65/65 |
-| Card MP4 bytes | 88,684,700 | 4,586,601 |
+| Card MP4 bytes | 88,684,700 | 4,605,250 |
 | Non-SVG covers | 10,529,140 | 584,790 |
 | Paper PNGs / WebP | 13,481,215 | 709,088 |
 | Hero desktop | 3,122,158 | 1,041,111 |
@@ -18,22 +18,22 @@ The independent reconstructed Git baseline is below. Local timing is not a produ
 
 | Device | Page | Requests | Transfer bytes | Dictionary | Playing | DCL ms | Errors | HTTP errors |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| desktop | index.html | 20 | 1715673 | 0 | 18 | 223 | 0 | 0 |
-| desktop | cellmotion-components.html | 19 | 945802 | 0 | 9 | 60 | 0 | 0 |
-| desktop | cellmotion-editors.html | 16 | 823193 | 0 | 9 | 52 | 0 | 0 |
-| desktop | oddball.html | 18 | 1587395 | 0 | - | 102 | 0 | 0 |
-| desktop | dither-ascii.html | 27 | 2973748 | 0 | - | 48 | 0 | 0 |
-| desktop | video-compare.html | 32 | 3283572 | 0 | - | 223 | 0 | 0 |
-| desktop | typecascade.html | 105 | 37460826 | 0 | - | 396 | 0 | 0 |
-| desktop | paper-fonts.html | 9 | 671859 | 0 | - | 25 | 0 | 0 |
-| mobile | index.html | 18 | 1165794 | 0 | 8 | 106 | 0 | 0 |
-| mobile | cellmotion-components.html | 17 | 847700 | 0 | 8 | 49 | 0 | 0 |
-| mobile | cellmotion-editors.html | 17 | 847700 | 0 | 8 | 55 | 0 | 0 |
-| mobile | oddball.html | 18 | 1587395 | 0 | - | 94 | 0 | 0 |
-| mobile | dither-ascii.html | 27 | 2973748 | 0 | - | 50 | 0 | 0 |
-| mobile | video-compare.html | 31 | 3075800 | 0 | - | 187 | 0 | 0 |
-| mobile | typecascade.html | 105 | 37460826 | 0 | - | 435 | 0 | 0 |
-| mobile | paper-fonts.html | 9 | 671859 | 0 | - | 25 | 0 | 0 |
+| desktop | index.html | 20 | 1710489 | 0 | 18 | 363 | 0 | 0 |
+| desktop | cellmotion-components.html | 19 | 945828 | 0 | 9 | 224 | 0 | 0 |
+| desktop | cellmotion-editors.html | 16 | 823219 | 0 | 9 | 232 | 0 | 0 |
+| desktop | oddball.html | 18 | 1587395 | 0 | - | 266 | 0 | 0 |
+| desktop | dither-ascii.html | 27 | 2973748 | 0 | - | 764 | 0 | 0 |
+| desktop | video-compare.html | 32 | 3283572 | 0 | - | 2376 | 0 | 0 |
+| desktop | typecascade.html | 105 | 11238213 | 0 | - | 1773 | 0 | 0 |
+| desktop | paper-fonts.html | 9 | 671859 | 0 | - | 280 | 0 | 0 |
+| mobile | index.html | 18 | 1160610 | 0 | 8 | 210 | 0 | 0 |
+| mobile | cellmotion-components.html | 17 | 847726 | 0 | 8 | 114 | 0 | 0 |
+| mobile | cellmotion-editors.html | 17 | 847726 | 0 | 8 | 91 | 0 | 0 |
+| mobile | oddball.html | 18 | 1587395 | 0 | - | 266 | 0 | 0 |
+| mobile | dither-ascii.html | 27 | 2973748 | 0 | - | 611 | 0 | 0 |
+| mobile | video-compare.html | 32 | 3283572 | 0 | - | 483 | 0 | 0 |
+| mobile | typecascade.html | 105 | 37460826 | 0 | - | 792 | 0 | 0 |
+| mobile | paper-fonts.html | 9 | 671859 | 0 | - | 180 | 0 | 0 |
 
 Initial component library playback: desktop: 6, mobile: 4
 
@@ -48,7 +48,7 @@ PASS: controlled offline component library reload
 - PASS saveData: 4 automatic videos; visibility resume in saveData mode
 - PASS construct.html: live canvas, no HTTP/page errors
 - PASS crash.html: live canvas, no HTTP/page errors
-- PASS Oddball PNG export: 19769 bytes
+- PASS Oddball PNG export: 21037 bytes
 - PASS Oddball GIF export: 612911 bytes
 - PASS Oddball MP4 export: 99638 bytes
 - PASS paper-type original texture PNG export: 2455825 bytes

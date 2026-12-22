@@ -1,0 +1,42 @@
+Sounds of vinyl-graphite. All CC0 (public domain); levels are peak / RMS in dBFS.
+
+From Kenney «UI Audio» (https://kenney.nl/assets/ui-audio), by Kenney Vleugels (www.kenney.nl), CC0 (licence below).
+Edited: mono, 48 kHz, trimmed to the transient with a short fade-out, peak normalised.
+  click.wav        «click2.ogg»        the press, «Click sound» Current (-6 peak)
+  click-tick.wav   «mouserelease1.ogg» «Click sound» Crisp tick (-6 peak)
+  click-key.wav    «switch38.ogg»      «Click sound» Key switch (-6 peak)
+  arm-lift.wav     «click4.ogg»        the tonearm leaving its rest (-17 peak)
+
+Synthesized for this scene by make-sfx.py (original work, dedicated to the public domain under CC0 1.0,
+https://creativecommons.org/publicdomain/zero/1.0/):
+  click-tap.wav    «Click sound» Soft tap: 1.35 kHz tock on a 380 Hz body (-6 peak)
+  click-pop.wav    «Click sound» Pop: sine bubble 1000 -> 420 Hz (-6 peak)
+  click-force.wav  «Click sound» Force click: 3.2 kHz tick over a 160 Hz thunk (-6 peak)
+  needle.wav       needle touching the record: soft 90 -> 60 Hz thump (-13 peak)
+
+------------------------------------------------------------------------------------------
+sfx/click.wav: «click2.ogg» from Kenney «UI Audio» (https://kenney.nl/assets/ui-audio), by Kenney Vleugels (www.kenney.nl).
+Edited: mono, 48 kHz, trimmed to the transient (47 ms, 10 ms fade-out), peak normalised to -6 dBFS.
+Licence: Creative Commons Zero (CC0), as below.
+
+	
+
+	UI SFX Set
+
+	by  Kenney Vleugels (Kenney.nl)
+
+			------------------------------
+
+	License (Creative Commons Zero, CC0)
+	http://creativecommons.org/publicdomain/zero/1.0/
+
+	You may use these assets in personal and commercial projects.
+	Credit (Kenney or www.kenney.nl) would be nice but is not mandatory.
+
+			------------------------------
+
+	Donate:   http://support.kenney.nl
+	Request:  http://request.kenney.nl
+
+	Follow on Twitter for updates:
+	@KenneyNL

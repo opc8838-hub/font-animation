@@ -13,6 +13,10 @@
   ],
   "recent": [
     {
+      "id": "vinyl-deck",
+      "date": "2026-12-09"
+    },
+    {
       "id": "film-editions",
       "date": "2026-12-05"
     },
@@ -174,6 +178,23 @@
     }
   ],
   "effects": [
+    {
+      "id": "vinyl-deck",
+      "name": "黑胶唱机",
+      "english": "Vinyl Deck",
+      "description": "石墨黑、亚克力、胡桃木 · 放碟、点播与退碟",
+      "category": "graphic",
+      "href": "vinyl-deck.html?from=gallery",
+      "poster": "final_vinyl-deck.png",
+      "video": "vinyl-deck/card.mp4",
+      "showcase": true,
+      "descriptor": "effects/vinyl-deck.component.json",
+      "webComponent": {
+        "preview": "vinyl-deck.html",
+        "descriptor": "effects/vinyl-deck.component.json"
+      },
+      "status": "ready"
+    },
     {
       "id": "film-editions",
       "name": "专辑展示",

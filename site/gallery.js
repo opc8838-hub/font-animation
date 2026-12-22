@@ -1,4 +1,5 @@
 const effects = [
+  ["vinyl-deck", "黑胶唱机", "Vinyl Deck", "graphic", "石墨黑、亚克力、胡桃木 · 放碟、点播与退碟"],
   ["film-editions", "专辑展示", "Film Editions", "graphic", "40 套工作室唱片 · 波浪陈列 · 三维开盒"],
   ["hand-catch", "接住", "Hand Catch", "graphic", "AI 关键帧 · 首尾帧补帧 · 代码剪辑丝滑"],
   ["prism-road", "流光赛道", "Prism Road", "graphic", "整带涌动 · 原图车漆反射 · 高速轮毂"],
@@ -177,6 +178,8 @@ function render() {
     const detail = slug === "flash" ? "13 个独立子风格" : categoryName;
     const preview = ["oddball", "dither-ascii", "video-compare", "creatorstudio", "focuswheel", "gradienttype", "glyphrelay", "wordgather", "focusportal", "rapidsequence", "colorcanvas", "terminalbrand", "phrasebuild", "searchtyping", "textswell", "construct", "crash", "snap"].includes(slug)
       ? `<video class="effect-loop" src="assets/previews/${slug}-card.mp4?v=20261208-perf1" poster="${imageName}" autoplay muted loop playsinline preload="metadata" aria-label="${zh}动效预览"></video>`
+      : slug === "vinyl-deck"
+      ? `<video class="effect-loop" src="vinyl-deck/card.mp4" poster="final_vinyl-deck.png" autoplay muted loop playsinline preload="metadata" aria-label="黑胶唱机动效预览"></video>`
       : slug === "letterpulse"
       ? `<video class="effect-loop" src="assets/previews/letterpulse-1920x1080.mp4?v=20261208-perf1" autoplay muted loop playsinline preload="metadata" aria-label="${zh} preview"></video>`
       : slug === "film-editions"
