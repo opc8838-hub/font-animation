@@ -44,6 +44,7 @@ for (const file of await files(siteRoot)) {
     const body=ready.indexOf('<body');if(body>=0)ready=ready.slice(0,body)+ready.slice(body).replace(/<script\b(?=[^>]*\bsrc=)(?![^>]*\b(?:defer|async)\b)/g,'<script defer');
   }
   if (!ready.includes('data-https-upgrade')) ready = ready.replace('<head>', '<head>\n<script data-https-upgrade>if(location.protocol==="http:" && /(^|\\.)cellmotion\\.cn$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);</script>');
+  if (!ready.includes('data-pulse')) ready = ready.replace('</head>', '<script defer data-pulse src="/pulse.js"></script>\n</head>');
   if (ready !== original) await writeFile(file, ready);
 }
 
